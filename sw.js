@@ -1,5 +1,5 @@
-/* Poker Licznik 4.7.2 — kontrolowana aktualizacja i pamięć offline. */
-const CACHE='poker-licznik-v23-historia-csv-472';
+/* Poker Licznik 4.7.3 — kontrolowana aktualizacja i pamięć offline. */
+const CACHE='poker-licznik-v24-salda-473';
 const PREFIX='poker-licznik-';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>{
