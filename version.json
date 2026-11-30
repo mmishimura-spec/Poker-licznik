@@ -1,7 +1,8 @@
 {
-  "version": "4.7.8",
+  "version": "4.7.9",
   "changes": [
-    "Przycisk „Rozdziel żetony” jest widoczny od razu w etapie „Start gry i wpłaty”.",
-    "Dotknięcie przycisku otwiera stan kasetki i podgląd rozdania."
+    "Baza graczy, kasetka i nominały mają wspólną sekcję „Konfiguracja gry”.",
+    "Każdy kolor może mieć własną wartość. Nowe nominały obowiązują od następnej rundy.",
+    "Historia i raporty zachowują wartości żetonów zapisane przy danej rozgrywce."
   ]
 }

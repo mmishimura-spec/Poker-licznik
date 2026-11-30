@@ -1,7 +1,12 @@
 'use strict';
 
 // Kwoty są w groszach, a indeksy odpowiadają nominałom 5, 10, 20, 50 i 100 gr.
-function distributeStartingChips(amounts,stock){
+function distributeStartingChips(amounts,stock,denoms=[5,10,20,50,100]){
+ if(denoms.every((value,i)=>value===[5,10,20,50,100][i]))return distributeClassicChips(amounts,stock);
+ return distributeCustomChips(amounts,stock,denoms);
+}
+
+function distributeClassicChips(amounts,stock){
  const units=amounts.map(amount=>Math.floor(amount/10));
  const oddFive=amounts.map(amount=>(amount%10)/5);
  const sum=values=>values.reduce((total,value)=>total+value,0);
@@ -100,4 +105,79 @@ function splitChipPackets(quantity,capacities){
   quantity--;
  }
  return assigned;
+}
+
+// Osiągalne sumy dla nominałów rundy, bez ograniczenia liczby żetonów.
+function chipReachability(denoms,limit){
+ const possible=new Uint8Array(limit+1);
+ possible[0]=1;
+ for(let amount=1;amount<=limit;amount++){
+  possible[amount]=denoms.some(value=>value<=amount&&possible[amount-value]);
+ }
+ return possible;
+}
+
+// Dla każdego nominału zapisz osiągalność sum z żetonów od tej pozycji.
+function stockReachability(denoms,stock,limit){
+ const rows=Array.from({length:denoms.length+1},()=>new Uint8Array(limit+1));
+ rows.at(-1)[0]=1;
+ for(let i=denoms.length-1;i>=0;i--){
+  const value=denoms[i],next=rows[i+1],current=rows[i];
+  for(let residue=0;residue<value&&residue<=limit;residue++){
+   let available=0;
+   for(let amount=residue;amount<=limit;amount+=value){
+    available+=next[amount];
+    const expired=amount-value*(stock[i]+1);
+    if(expired>=0)available-=next[expired];
+    current[amount]=available>0;
+   }
+  }
+ }
+ return rows;
+}
+
+function distributeCustomChips(amounts,stock,denoms){
+ const indices=denoms.map((_,i)=>i).sort((a,b)=>denoms[b]-denoms[a]);
+ const values=indices.map(i=>denoms[i]);
+ const available=indices.map(i=>stock[i]);
+ const players=amounts.map((value,i)=>({value,i})).filter(p=>p.value>0).sort((a,b)=>a.value-b.value);
+ const total=players.reduce((sum,p)=>sum+p.value,0);
+ if(!stockReachability(values,available,total)[0][total])return null;
+ const rejected=new Set(),stacks=amounts.map(()=>denoms.map(()=>0));
+ const preferredShare=[0.10,0.30,0.40,0.10,0.10];
+ let work=0;
+
+ function assignPlayer(seat,outstanding){
+  if(seat===players.length)return true;
+  const {i,value}=players[seat];
+  const key=seat+':'+available.map((qty,j)=>Math.min(qty,Math.floor(outstanding/values[j]))).join(',');
+  if(rejected.has(key))return false;
+  const reach=stockReachability(values,available,value);
+  if(!reach[0][value])return false;
+  const stack=stacks[i];
+
+  function assignColor(color,remaining){
+   if(++work>250000)throw Error('Podział wymaga zbyt wielu kombinacji. Sprawdź nominały lub wybierz rozdanie ręczne.');
+   if(color===values.length)return assignPlayer(seat+1,outstanding-value);
+   const face=values[color],limit=Math.min(available[color],Math.floor(remaining/face));
+   const fair=Math.round(available[color]*value/outstanding);
+   const preferred=Math.min(limit,fair,Math.round(value*preferredShare[color]/face));
+   // Wypróbuj najpierw ilości bliskie wzorcowi, potem pozostałe możliwe ilości.
+   for(let radius=0;radius<=Math.max(preferred,limit-preferred);radius++){
+    const choices=radius?[preferred-radius,preferred+radius]:[preferred];
+    for(const qty of choices){
+     if(qty<0||qty>limit||!reach[color+1][remaining-qty*face])continue;
+     available[color]-=qty;
+     stack[indices[color]]=qty;
+     if(assignColor(color+1,remaining-qty*face))return true;
+     available[color]+=qty;
+    }
+   }
+   return false;
+  }
+  if(assignColor(0,value))return true;
+  rejected.add(key);
+  return false;
+ }
+ return assignPlayer(0,total)?stacks:null;
 }

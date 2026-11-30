@@ -1,0 +1,40 @@
+Poker Licznik 4.7.9 — konfiguracja gry
+
+Przed aktualizacją zapisz kopię JSON. Pod tym samym adresem PWA wgraj
+wszystkie pliki z paczki, w tym deal.js, i raz otwórz aplikację
+z dostępem do sieci. Rozgrywki, saldo i stan kasetki są zapisywane lokalnie.
+
+W „Ustawieniach i kopiach” otwórz „Konfigurację gry”. Tutaj zarządzasz
+bazą graczy i zapisujesz nominał oraz liczbę żetonów każdego koloru.
+Stan kasetki jest używany od razu przy następnym obliczeniu rozdania.
+Nowe nominały obowiązują od następnej rundy. Po powrocie do gry możesz
+utworzyć rundę przez „Szybki wybór graczy” albo „Nowa rozgrywka”.
+
+W etapie „Start gry i wpłaty” wybierz uczestników, wpisz wpłaty i dotknij
+„Rozdziel żetony”. Sprawdź zestawy, salda i pozostałe żetony, a następnie
+wybierz „Zatwierdź rozdanie”. Możesz również potwierdzić start ręczny.
+
+Do 10 zł na osobę trafia na stół, licząc przeniesione saldo i wpłaty.
+Nadwyżka zostaje w banku. Krok wpłat zależy od nominałów bieżącej rundy.
+Automat w miarę dostępności preferuje drobniejsze żetony. Po zatwierdzeniu
+rozdania skład i wpisowe są ustalone. Późniejsze dokupienia wydaj ręcznie
+i wpisz ich sumę w polu „Dokupienia”. Na koniec wpisz rzeczywiste żetony graczy.
+
+Zapisany stan kasetki to zestaw przed rozdaniem. Po zebraniu żetonów
+na koniec użyj go ponownie, a jeśli fizyczny stan kasetki się zmienił,
+popraw liczby przed następną grą w konfiguracji. Starsza rozpoczęta runda może zostać
+rozliczona według zapisanych kwot; nowe rundy stosują limit 10 zł.
+
+W historii każda gra zachowuje własne nominały. Gdy historia zawiera
+niestandardowy zestaw, raport wyników graczy CSV zawiera pięć dodatkowych
+kolumn z nominałami danej gry i liczbę żetonów według kolorów.
+Kopie JSON ze starszych wersji nadal można przywrócić.
+
+Przeglądanie aktualizacji
+Po wykryciu nowszej wersji rozwiń „Co nowego?” w komunikacie aktualizacji.
+Lista dotyczy wskazanej wersji. Instalację uruchamia przycisk
+„Zaktualizuj teraz”. Podgląd jest dostępny od wersji 4.7.7.
+
+Przy publikacji następnej wersji wpisz numer w polu "version" i opisz jej
+zmiany w polu "changes" pliku version.json. Pole "changes" jest tablicą
+krótkich opisów tekstowych. Wgraj version.json po plikach aplikacji.
