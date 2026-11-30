@@ -1,11 +1,11 @@
 /* Poker Licznik — pamięć offline. */
-const VERSION='4.7.5';
+const VERSION='4.7.6';
 const SCOPE=new URL(self.registration.scope);
 const APP=new URL('index.html',SCOPE);
 const VERSION_FILE=new URL('version.json',SCOPE);
 const CACHE_PREFIX='poker-licznik:'+SCOPE.href+':';
 const CACHE=CACHE_PREFIX+VERSION;
-const ASSETS=[APP.href,...['storage.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'].map(path=>new URL(path,SCOPE).href)];
+const ASSETS=[APP.href,...['storage.js','deal.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'].map(path=>new URL(path,SCOPE).href)];
 const NAVIGATION_TIMEOUT=4500;
 
 self.addEventListener('install',event=>{
