@@ -1,1 +1,7 @@
-{"version":"4.7.6"}
+{
+  "version": "4.7.8",
+  "changes": [
+    "Przycisk „Rozdziel żetony” jest widoczny od razu w etapie „Start gry i wpłaty”.",
+    "Dotknięcie przycisku otwiera stan kasetki i podgląd rozdania."
+  ]
+}
