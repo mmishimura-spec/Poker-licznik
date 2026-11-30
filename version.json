@@ -1,7 +1,7 @@
 {
-  "version": "4.7.10",
+  "version": "4.7.11",
   "changes": [
-    "Wypłaty z salda są dostępne przed rozpoczęciem i po zapisaniu lub anulowaniu rundy.",
-    "Pola „Gracz” i „Kwota do wypłaty” mają tę samą wysokość."
+    "Wypłaty i ich historia są w panelu „Ustawienia i kopie → Konfiguracja gry”.",
+    "Uczestników rundy z przeniesionymi saldami wybiera się przy uruchamianiu gry z zachowaną pulą."
   ]
 }

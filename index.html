@@ -66,26 +66,19 @@
 #installUpdate{justify-self:start;background:#e7b55c;color:#1b261b;border:0;border-radius:10px;padding:11px 18px;font-weight:800;min-height:44px}
 
 /* Stała baza graczy – panel zarządzania z dużymi kontrolkami na iPada */
-.roster-bar{display:flex;justify-content:space-between;align-items:center;gap:13px;flex-wrap:wrap;background:#173b2c;border:1px solid #47735a;padding:13px 17px;border-radius:16px;margin-bottom:17px}
-.roster-bar .hint{margin:3px 0 0}.roster-overlay{position:fixed;inset:0;background:#000b;z-index:50;display:none;align-items:center;justify-content:center;padding:18px;overflow:auto}
+.roster-overlay{position:fixed;inset:0;background:#000b;z-index:50;display:none;align-items:center;justify-content:center;padding:18px;overflow:auto}
 .roster-overlay.visible{display:flex}.roster-dialog{background:#112a20;border:1px solid #598569;border-radius:20px;width:min(650px,100%);max-height:calc(100vh - 44px);overflow:auto;padding:22px;box-shadow:0 20px 70px #000b}
 .roster-head{display:flex;align-items:start;justify-content:space-between;gap:12px}.roster-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #315440;flex-wrap:wrap}
 .roster-row .roster-name{font-weight:750;flex:1;min-width:110px}.roster-row .btn{padding:8px 12px;min-height:42px}.roster-add{display:flex;gap:9px;align-items:end;margin:16px 0;flex-wrap:wrap}
 .roster-add .field{flex:1;min-width:190px}.roster-add .field input{width:100%}.roster-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-@media(max-width:520px){.roster-dialog{padding:14px}.roster-tools{width:100%}.roster-row .btn{flex:1}.roster-bar .btn{width:100%}}
+@media(max-width:520px){.roster-dialog{padding:14px}.roster-tools{width:100%}.roster-row .btn{flex:1}}
 
-/* Szybki wybór: duże etykiety dotykowe i czytelna informacja o stanie wyboru. */
-.quick-top-actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+/* Wybór uczestników do rundy z zachowaną pulą. */
 .quick-dialog{width:min(720px,100%)}
-.quick-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:15px 0 12px}
-#quickCount{font-weight:750;color:#efc16e}
 .quick-roster-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-height:45vh;overflow-y:auto;padding:2px 0 15px}
-.quick-person{min-height:64px;display:flex;align-items:center;gap:14px;background:#0c241b;border:1px solid #40634f;border-radius:12px;padding:11px 15px;cursor:pointer;font-weight:700;user-select:none}
-.quick-person.checked{border-color:#e8b95c;background:#234735;color:#ffe6a6}
-.quick-person input{width:24px;height:24px;accent-color:#e7b55c;flex:none}
 .quick-footer{border-top:1px solid #3b5c47;padding-top:16px;display:flex;justify-content:space-between;align-items:center;gap:14px}
 .quick-footer .btn{min-width:190px}
-@media(max-width:600px){.quick-roster-list{grid-template-columns:1fr}.quick-footer{flex-direction:column;align-items:stretch}.quick-footer .btn{width:100%}.quick-top-actions .btn{flex:1}}
+@media(max-width:600px){.quick-roster-list{grid-template-columns:1fr}.quick-footer{flex-direction:column;align-items:stretch}.quick-footer .btn{width:100%}}
 
 /* Kopia bezpieczeństwa: czytelna sekcja dostosowana do iPada */
 .backup-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:17px}
@@ -142,7 +135,7 @@
 /* 4.7: niezależne wypłaty gotówkowe z sald, poza aktywną rozgrywką */
 .cash-panel{border:1px solid #779c71;background:#142f24;padding:20px;margin:15px 0;border-radius:17px}
 .cash-panel[hidden]{display:none!important}.cash-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
-.cash-heading h2{margin:6px 0;font-size:21px}.cash-controls{display:grid;grid-template-columns:minmax(130px,1.2fr) minmax(120px,.8fr) auto auto;gap:10px;align-items:end;margin-top:16px}
+.cash-heading h3{margin:6px 0;font-size:21px}.cash-controls{display:grid;grid-template-columns:minmax(130px,1.2fr) minmax(120px,.8fr) auto auto;gap:10px;align-items:end;margin-top:16px}
 .cash-controls .field{min-width:0}
 .cash-controls input,.cash-controls select{display:block;box-sizing:border-box;width:100%;height:48px;margin:0;padding:0 12px;-webkit-appearance:none;appearance:none;background:#0b231a;color:#f4f7ee;border:1px solid #52765e;border-radius:10px;font:inherit}
 .cash-controls select{padding-inline-end:34px}
@@ -176,7 +169,7 @@
 <div id="storageFeedback" role="status"><span id="storageMessage">Otwieranie danych na urządzeniu…</span><button id="storageRetry" type="button" hidden>Spróbuj ponownie</button> <button id="storageRestore" type="button" hidden>Wybierz kopię JSON</button></div>
 <input type="file" id="backupFile" accept=".json,application/json" hidden aria-label="Wybierz plik kopii JSON"/>
 <main class="shell" inert>
-<header><div class="brand"><div aria-hidden="true" class="logo">♠</div><div><div class="eyebrow">Poker • offline</div><h1>Licznik żetonów</h1><p class="sub">Na iPadzie • 5 nominałów • historia i statystyki offline</p></div></div></header><div class="version-tools"><span id="updateStatus" role="status">Wersja 4.7.10 · Sprawdzanie aktualizacji po połączeniu z internetem</span><div class="version-buttons"><button type="button" id="openBackupArea" class="btn backup-entry">⚙ Ustawienia i kopie</button><button type="button" id="checkUpdates">Sprawdź aktualizacje</button></div></div>
+<header><div class="brand"><div aria-hidden="true" class="logo">♠</div><div><div class="eyebrow">Poker • offline</div><h1>Licznik żetonów</h1><p class="sub">Na iPadzie • 5 nominałów • historia i statystyki offline</p></div></div></header><div class="version-tools"><span id="updateStatus" role="status">Wersja 4.7.11 · Sprawdzanie aktualizacji po połączeniu z internetem</span><div class="version-buttons"><button type="button" id="openBackupArea" class="btn backup-entry">⚙ Ustawienia i kopie</button><button type="button" id="checkUpdates">Sprawdź aktualizacje</button></div></div>
 <div id="updateBanner" aria-labelledby="updateHeading">
  <strong id="updateHeading">Dostępna jest aktualizacja</strong>
  <details id="updateChanges">
@@ -187,12 +180,7 @@
  <button type="button" id="installUpdate">Zaktualizuj teraz</button>
 </div>
 <nav aria-label="Widoki aplikacji" class="main-tabs" role="tablist"><button aria-controls="view-game" aria-selected="true" class="main-tab active" data-view="game" role="tab" type="button">♠ Rozgrywka</button><button aria-controls="view-history" aria-selected="false" class="main-tab" data-view="history" role="tab" type="button">◷ Historia</button><button aria-controls="view-stats" aria-selected="false" class="main-tab" data-view="stats" role="tab" type="button">▥ Statystyki</button></nav>
-<div aria-label="Rozgrywka" class="view-container active" id="view-game" role="tabpanel"><section class="roster-bar"><div><b>Uczestnicy</b><div class="hint">Wybierz zapisane osoby do rozgrywki.</div></div><div class="quick-top-actions"><button type="button" class="btn primary" id="openQuickSelect">✓ Szybki wybór graczy</button></div></section><section class="cash-panel" id="cashDeskPanel" aria-labelledby="cashDeskTitle" hidden>
- <div class="cash-heading"><div><div class="eyebrow">KASA GRACZY</div><h2 id="cashDeskTitle">Wypłata indywidualnego salda</h2><p class="hint">Wypłać część lub całość środków jednemu graczowi. Wypłata nie jest wynikiem pokerowym i nie zmienia statystyk zakończonych gier.</p></div><span class="tag" id="cashTotal">0,00 zł</span></div>
- <div class="cash-controls"><div class="field cash-select-field"><label for="cashPlayer">Gracz</label><select id="cashPlayer"></select></div><div class="field"><label for="cashAmount">Kwota do wypłaty (zł)</label><input id="cashAmount" type="text" inputmode="decimal" placeholder="np. 12,50" autocomplete="off"/></div><button class="btn" type="button" id="cashAll">Całe saldo</button><button class="btn primary" type="button" id="cashPay">Potwierdź wypłatę</button></div>
- <div class="cash-remaining" id="cashRemaining" role="status"></div>
- <details class="cash-log"><summary>Historia wypłat z kasy <span id="cashLogCount"></span></summary><div id="cashLogRows"></div></details>
- </section><section class="ready-panel hide" id="readyPanel" role="status"><div class="eyebrow">STAN GOTOWOŚCI</div><h2>Oczekiwanie na nową rozgrywkę</h2><p id="readyDescription">Ostatnia zapisana rozgrywka pozostaje w historii.</p><div class="actions"><button class="btn primary" type="button" id="readyCarry">↪ Rozpocznij z zachowaną pulą</button><button class="btn" type="button" id="readyFresh">Nowa gra od zera</button></div><p class="hint">Jeśli pieniądze graczy pozostały w kasie, użyj opcji z zachowaną pulą i wybierz uczestników. Salda nieobecnych pozostaną w rezerwie.</p></section><div class="cancel-game-bar" id="cancelGameBar"><div><strong>Przerwij bieżącą rozgrywkę</strong><div class="hint">Przeniesione salda wrócą do kasy. Nowe wpłaty zwróć graczom.</div></div><button type="button" class="btn danger" id="cancelCurrentGame">✕ Anuluj rozgrywkę</button></div><section class="stage-switch" aria-label="Etapy rozgrywki">
+<div aria-label="Rozgrywka" class="view-container active" id="view-game" role="tabpanel"><section class="ready-panel hide" id="readyPanel" role="status"><div class="eyebrow">STAN GOTOWOŚCI</div><h2>Oczekiwanie na nową rozgrywkę</h2><p id="readyDescription">Ostatnia zapisana rozgrywka pozostaje w historii.</p><div class="actions"><button class="btn primary" type="button" id="readyCarry">↪ Rozpocznij z zachowaną pulą</button><button class="btn" type="button" id="readyFresh">Nowa gra od zera</button></div><p class="hint">Jeśli pieniądze graczy pozostały w kasie, użyj opcji z zachowaną pulą i wybierz uczestników. Salda nieobecnych pozostaną w rezerwie.</p></section><div class="cancel-game-bar" id="cancelGameBar"><div><strong>Przerwij bieżącą rozgrywkę</strong><div class="hint">Przeniesione salda wrócą do kasy. Nowe wpłaty zwróć graczom.</div></div><button type="button" class="btn danger" id="cancelCurrentGame">✕ Anuluj rozgrywkę</button></div><section class="stage-switch" aria-label="Etapy rozgrywki">
  <div class="stage-header"><div><span class="eyebrow">ETAPY ROZGRYWKI</span><h2 id="stageTitle">1. Start i wpłaty</h2></div><span class="tag" id="stageTag">PRZED GRĄ</span></div>
  <div class="stage-tabs" role="group" aria-label="Etap rozgrywki"><button type="button" id="stageStart" class="stage-tab active" aria-pressed="true">① Start gry i wpłaty</button><button type="button" id="stageEnd" class="stage-tab" aria-pressed="false">② Koniec gry i wypłaty</button></div>
  <p id="stageHelp" class="hint">Wybierz uczestników, wprowadź wpisowe oraz ewentualne dokupienia. Nie licz jeszcze żetonów końcowych.</p>
@@ -213,11 +201,18 @@
  </details>
  <div class="stage-start-summary" id="stageStartSummary" aria-live="polite"></div>
  <div class="actions stage-navigation"><button class="btn primary" type="button" id="goToCount">Przejdź do podliczenia →</button><button class="btn" id="goToPayments" type="button">← Wróć do wpłat</button><button class="btn primary" id="finish">✓ Zakończ i zapisz grę</button><button class="btn" id="reset">Nowa rozgrywka (od zera)</button><button class="btn" id="rolloverGame" type="button">↪ Nowa gra z saldami z kasy</button></div>
-</section><div class="carry-banner hide" id="carryBanner" role="status"><strong>↪ Salda początkowe graczy</strong><div id="carryDescription"></div><div class="hint">Saldo początkowe i nowe wpłaty tworzą aktywną pulę. Wynik gracza to wartość jego żetonów na koniec gry pomniejszona o saldo początkowe i nowe wpłaty.</div></div><div class="notice hide" id="bankBalanceInfo" role="status"></div><div class="layout"><div><section class="panel"><div class="top"><div><div class="eyebrow">01 / Gracze</div><h2 id="mainPhaseHeading">Wpłaty do wspólnej puli</h2></div><button class="btn primary" id="addPlayer" type="button">+ Gracz</button></div><div class="fields" style="margin-bottom:15px"><div class="field"><label for="gameDate">Data rozgrywki</label><input id="gameDate" required="" type="date"/></div><div class="field full" style="display:flex;align-items:end"><span class="tag" id="currentSaved">Rozgrywka niezapisana</span></div></div><div class="playerbar" id="playerTabs"></div><div class="fields"><div class="field name"><label for="name">Imię gracza</label><input autocomplete="off" id="name" readonly/></div><div class="field"><label for="buyin">Wpisowe (zł)</label><input id="buyin" inputmode="decimal" min="0" max="100000000" step="0.05" type="number"/></div><div class="field"><label for="rebuy">Dokupienia (zł)</label><input id="rebuy" inputmode="decimal" min="0" max="100000000" step="0.05" type="number"/></div></div><div class="top"><h2>Ilości żetonów na koniec gry</h2><button class="btn" id="clearChips">Wyzeruj żetony</button></div><p class="hint" style="margin:0 0 14px">Wpisz <b>ile sztuk</b> żetonów danego nominału ma gracz. Aplikacja liczy: <b>ilość × nominał</b>, a następnie sumuje wszystkie nominały.</p><div class="chiplist" id="chipList"></div><div class="summaryline"><span>Łączna liczba żetonów</span><strong id="playerChipCount">0 szt.</strong></div><div class="summaryline"><span>Wartość żetonów gracza (saldo na koniec)</span><strong id="playerStack">0,00 zł</strong></div><div class="summaryline"><span>Wynik gracza (wypłata − saldo startowe − nowe wpłaty)</span><strong id="playerNet">0,00 zł</strong></div><button class="btn danger" id="removePlayer" style="margin-top:14px">Usuń gracza</button></section><section class="panel"><div class="top"><div><div class="eyebrow">02 / Żetony</div><h2>Nominały tej rozgrywki</h2></div></div><div class="muted" style="font-size:13px">Wartości są przypisane do kolorów na początku rundy.</div><div class="nominal-edit" id="nominalBadges"></div></section></div><aside><section class="panel"><div class="eyebrow">03 / Podsumowanie</div><h2>Bilans rozgrywki</h2><div class="totals" style="margin-top:15px"><div class="stat"><div class="lab">Aktywna pula (start + wpłaty)</div><div class="value" id="totalIn">0 zł</div></div><div class="stat"><div class="lab">Wartość żetonów aktywnych</div><div class="value" id="totalOut">0 zł</div></div><div class="stat"><div class="lab">Różnica</div><div class="value" id="totalDiff">0 zł</div></div></div><div class="notice" id="integrity"></div><div class="hint">Przy przeniesieniu puli salda poprzedniej gry zostają w puli i nie są ponownie traktowane jako wpłaty. Każdy wpłaca pieniądze do jednej wspólnej puli. Po zapisaniu gry wartość żetonów zasila salda graczy. Środki można wypłacić w kasie lub przenieść do kolejnej gry.</div></section><section class="panel"><div class="sectionhead"><div><div class="eyebrow">04 / Wyniki</div><h2>Wyniki graczy</h2></div><span class="tag" id="playerCount"></span></div><div class="tablewrap"><table><thead><tr><th>Gracz</th><th>Saldo startowe</th><th>Nowe wpłaty</th><th>Wypłata z puli</th><th>Zysk / strata</th></tr></thead><tbody id="results"></tbody></table></div></section><section class="panel"><div class="eyebrow">05 / Rozliczenie</div><h2>Salda aktywnych graczy</h2><div id="settlements"></div><div class="hint">Kwoty do wypłaty wyznacza wartość żetonów każdego gracza. Nie ma przelewów między graczami. Po zapisaniu gry wypłatę gotówki potwierdź w sekcji „Kasa graczy”.</div></section></aside></div></div><div aria-label="Historia" class="view-container" id="view-history" role="tabpanel"><section class="panel"><div class="eyebrow">02 / Historia</div><h2>Historia rozgrywek</h2><p class="hint">Każdą zakończoną grę zapisz raz przyciskiem „Zakończ i zapisz grę”. Nowa gra nie usuwa historii. Wszystkie zapisane rozgrywki możesz przeglądać bezpośrednio w aplikacji.</p><div class="actions" style="margin:12px 0 18px"><button class="btn primary" id="exportHistoryCsv" type="button">Eksportuj wyniki graczy (CSV)</button><button class="btn" id="exportGamesCsv" type="button">Eksportuj podsumowanie gier (CSV)</button></div><p class="hint">Wyniki mają po jednym wierszu na gracza w każdej grze. Do sumowania pul użyj podsumowania z jednym wierszem na grę.</p><p id="historyExportFeedback" class="hint" role="status" hidden></p><div class="tablewrap" id="historyList"></div><div class="hint" id="historyCount"></div><p class="hint">Przy grze z przeniesioną pulą wyniki są liczone względem indywidualnych sald początkowych i nowych wpłat — bez podwójnego liczenia tej samej gotówki.</p><div class="reset-history-panel" aria-labelledby="resetHistoryHeading"><div><h3 id="resetHistoryHeading">Przygotowanie do pierwszej rozgrywki</h3><p>Usuń zapisane gry testowe i wyzeruj statystyki. Baza graczy i ich nazwy zostaną zachowane. Wcześniej utwórz kopię JSON w „Ustawieniach i kopiach” (przycisk u góry).</p><p id="resetHistoryResult" role="status" aria-live="polite"></p></div><button class="btn danger" id="clearTestHistory" type="button">Usuń historię testową</button></div><div aria-live="polite" class="history-detail" id="historyDetail"></div></section></div><div aria-label="Statystyki" class="view-container" id="view-stats" role="tabpanel"><section class="panel" id="statsPanel"><div class="eyebrow">03 / Statystyki</div><h2>Ranking i statystyki graczy</h2><p class="hint">Statystyki ze <b>wszystkich zapisanych</b> rozgrywek. Ranking według łącznego zysku netto. Aktualizuje się automatycznie po zapisaniu gry.</p><div class="stats-overview" id="statsOverview"></div><div class="tablewrap" id="statsTable"></div><div aria-live="polite" id="playerProfile" class="profile-panel hide"></div><div class="stats-tip">Wygrana = dodatni wynik netto; remis = wynik 0 zł. Skuteczność to odsetek gier z dodatnim wynikiem. Gracze są rozpoznawani po imieniu/nazwie (bez rozróżniania wielkości liter). Używaj tej samej nazwy w kolejnych grach, aby wyniki się sumowały.</div></section></div><div aria-label="Ustawienia i kopie bezpieczeństwa" class="view-container" id="view-backup" role="region">
- <div class="backup-area-heading"><div><div class="eyebrow">STREFA ADMINISTRACYJNA</div><h2>Ustawienia i kopie bezpieczeństwa</h2><p class="hint">Oddzielone od rozgrywki, historii i statystyk. Tutaj zarządzasz archiwum danych.</p></div><button type="button" id="closeBackupArea" class="btn">← Powrót do rozgrywki</button></div>
+</section><div class="carry-banner hide" id="carryBanner" role="status"><strong>↪ Salda początkowe graczy</strong><div id="carryDescription"></div><div class="hint">Saldo początkowe i nowe wpłaty tworzą aktywną pulę. Wynik gracza to wartość jego żetonów na koniec gry pomniejszona o saldo początkowe i nowe wpłaty.</div></div><div class="notice hide" id="bankBalanceInfo" role="status"></div><div class="layout"><div><section class="panel"><div class="top"><div><div class="eyebrow">01 / Gracze</div><h2 id="mainPhaseHeading">Wpłaty do wspólnej puli</h2></div><button class="btn primary" id="addPlayer" type="button">+ Gracz</button></div><div class="fields" style="margin-bottom:15px"><div class="field"><label for="gameDate">Data rozgrywki</label><input id="gameDate" required="" type="date"/></div><div class="field full" style="display:flex;align-items:end"><span class="tag" id="currentSaved">Rozgrywka niezapisana</span></div></div><div class="playerbar" id="playerTabs"></div><div class="fields"><div class="field name"><label for="name">Imię gracza</label><input autocomplete="off" id="name" readonly/></div><div class="field"><label for="buyin">Wpisowe (zł)</label><input id="buyin" inputmode="decimal" min="0" max="100000000" step="0.05" type="number"/></div><div class="field"><label for="rebuy">Dokupienia (zł)</label><input id="rebuy" inputmode="decimal" min="0" max="100000000" step="0.05" type="number"/></div></div><div class="top"><h2>Ilości żetonów na koniec gry</h2><button class="btn" id="clearChips">Wyzeruj żetony</button></div><p class="hint" style="margin:0 0 14px">Wpisz <b>ile sztuk</b> żetonów danego nominału ma gracz. Aplikacja liczy: <b>ilość × nominał</b>, a następnie sumuje wszystkie nominały.</p><div class="chiplist" id="chipList"></div><div class="summaryline"><span>Łączna liczba żetonów</span><strong id="playerChipCount">0 szt.</strong></div><div class="summaryline"><span>Wartość żetonów gracza (saldo na koniec)</span><strong id="playerStack">0,00 zł</strong></div><div class="summaryline"><span>Wynik gracza (wypłata − saldo startowe − nowe wpłaty)</span><strong id="playerNet">0,00 zł</strong></div><button class="btn danger" id="removePlayer" style="margin-top:14px">Usuń gracza</button></section><section class="panel"><div class="top"><div><div class="eyebrow">02 / Żetony</div><h2>Nominały tej rozgrywki</h2></div></div><div class="muted" style="font-size:13px">Wartości są przypisane do kolorów na początku rundy.</div><div class="nominal-edit" id="nominalBadges"></div></section></div><aside><section class="panel"><div class="eyebrow">03 / Podsumowanie</div><h2>Bilans rozgrywki</h2><div class="totals" style="margin-top:15px"><div class="stat"><div class="lab">Aktywna pula (start + wpłaty)</div><div class="value" id="totalIn">0 zł</div></div><div class="stat"><div class="lab">Wartość żetonów aktywnych</div><div class="value" id="totalOut">0 zł</div></div><div class="stat"><div class="lab">Różnica</div><div class="value" id="totalDiff">0 zł</div></div></div><div class="notice" id="integrity"></div><div class="hint">Przy przeniesieniu puli salda poprzedniej gry zostają w puli i nie są ponownie traktowane jako wpłaty. Każdy wpłaca pieniądze do jednej wspólnej puli. Po zapisaniu gry wartość żetonów zasila salda graczy. Środki można wypłacić w kasie lub przenieść do kolejnej gry.</div></section><section class="panel"><div class="sectionhead"><div><div class="eyebrow">04 / Wyniki</div><h2>Wyniki graczy</h2></div><span class="tag" id="playerCount"></span></div><div class="tablewrap"><table><thead><tr><th>Gracz</th><th>Saldo startowe</th><th>Nowe wpłaty</th><th>Wypłata z puli</th><th>Zysk / strata</th></tr></thead><tbody id="results"></tbody></table></div></section><section class="panel"><div class="eyebrow">05 / Rozliczenie</div><h2>Salda aktywnych graczy</h2><div id="settlements"></div><div class="hint">Kwoty do wypłaty wyznacza wartość żetonów każdego gracza. Nie ma przelewów między graczami. Po zapisaniu gry potwierdź wypłatę w kasie graczy w „Ustawieniach i kopiach”.</div></section></aside></div></div><div aria-label="Historia" class="view-container" id="view-history" role="tabpanel"><section class="panel"><div class="eyebrow">02 / Historia</div><h2>Historia rozgrywek</h2><p class="hint">Każdą zakończoną grę zapisz raz przyciskiem „Zakończ i zapisz grę”. Nowa gra nie usuwa historii. Wszystkie zapisane rozgrywki możesz przeglądać bezpośrednio w aplikacji.</p><div class="actions" style="margin:12px 0 18px"><button class="btn primary" id="exportHistoryCsv" type="button">Eksportuj wyniki graczy (CSV)</button><button class="btn" id="exportGamesCsv" type="button">Eksportuj podsumowanie gier (CSV)</button></div><p class="hint">Wyniki mają po jednym wierszu na gracza w każdej grze. Do sumowania pul użyj podsumowania z jednym wierszem na grę.</p><p id="historyExportFeedback" class="hint" role="status" hidden></p><div class="tablewrap" id="historyList"></div><div class="hint" id="historyCount"></div><p class="hint">Przy grze z przeniesioną pulą wyniki są liczone względem indywidualnych sald początkowych i nowych wpłat — bez podwójnego liczenia tej samej gotówki.</p><div class="reset-history-panel" aria-labelledby="resetHistoryHeading"><div><h3 id="resetHistoryHeading">Przygotowanie do pierwszej rozgrywki</h3><p>Usuń zapisane gry testowe i wyzeruj statystyki. Baza graczy i ich nazwy zostaną zachowane. Wcześniej utwórz kopię JSON w „Ustawieniach i kopiach” (przycisk u góry).</p><p id="resetHistoryResult" role="status" aria-live="polite"></p></div><button class="btn danger" id="clearTestHistory" type="button">Usuń historię testową</button></div><div aria-live="polite" class="history-detail" id="historyDetail"></div></section></div><div aria-label="Statystyki" class="view-container" id="view-stats" role="tabpanel"><section class="panel" id="statsPanel"><div class="eyebrow">03 / Statystyki</div><h2>Ranking i statystyki graczy</h2><p class="hint">Statystyki ze <b>wszystkich zapisanych</b> rozgrywek. Ranking według łącznego zysku netto. Aktualizuje się automatycznie po zapisaniu gry.</p><div class="stats-overview" id="statsOverview"></div><div class="tablewrap" id="statsTable"></div><div aria-live="polite" id="playerProfile" class="profile-panel hide"></div><div class="stats-tip">Wygrana = dodatni wynik netto; remis = wynik 0 zł. Skuteczność to odsetek gier z dodatnim wynikiem. Gracze są rozpoznawani po imieniu/nazwie (bez rozróżniania wielkości liter). Używaj tej samej nazwy w kolejnych grach, aby wyniki się sumowały.</div></section></div><div aria-label="Ustawienia i kopie bezpieczeństwa" class="view-container" id="view-backup" role="region">
+ <div class="backup-area-heading"><div><div class="eyebrow">STREFA ADMINISTRACYJNA</div><h2>Ustawienia i kopie bezpieczeństwa</h2><p class="hint">Konfiguracja rozgrywki, kasa graczy i kopie danych.</p></div><button type="button" id="closeBackupArea" class="btn">← Powrót do rozgrywki</button></div>
 <section class="panel" id="gameConfiguration" aria-labelledby="configTitle">
  <h2 id="configTitle">Konfiguracja gry</h2>
  <div class="actions"><button class="btn" type="button" id="openRoster">Zarządzaj bazą graczy</button></div>
+ <section class="cash-panel" id="cashDeskPanel" aria-labelledby="cashDeskTitle" hidden>
+ <div class="cash-heading"><div><div class="eyebrow">KASA GRACZY</div><h3 id="cashDeskTitle">Wypłata indywidualnego salda</h3><p class="hint">Wypłać część lub całość środków jednemu graczowi. Wypłata nie jest wynikiem pokerowym i nie zmienia statystyk zakończonych gier.</p></div><span class="tag" id="cashTotal">0,00 zł</span></div>
+ <div class="cash-controls"><div class="field cash-select-field"><label for="cashPlayer">Gracz</label><select id="cashPlayer"></select></div><div class="field"><label for="cashAmount">Kwota do wypłaty (zł)</label><input id="cashAmount" type="text" inputmode="decimal" placeholder="np. 12,50" autocomplete="off"/></div><button class="btn" type="button" id="cashAll">Całe saldo</button><button class="btn primary" type="button" id="cashPay">Potwierdź wypłatę</button></div>
+ <div class="cash-remaining" id="cashRemaining" role="status"></div>
+ <details class="cash-log"><summary>Historia wypłat z kasy <span id="cashLogCount"></span></summary><div id="cashLogRows"></div></details>
+</section>
+ <p class="hint" id="cashDeskLocked" role="status" hidden>Kasa graczy jest dostępna po zapisaniu lub anulowaniu rundy.</p>
  <p class="hint">Nominały obowiązują od następnej rundy. Stan kasetki dotyczy żetonów według kolorów i jest używany przy przygotowaniu rozdania.</p>
  <form id="chipConfigForm">
   <div id="chipConfigFields"></div>
@@ -235,18 +230,11 @@
  </div><div id="backupFeedback" class="backup-message" role="status" aria-live="polite"></div>
  <section class="ready-reset" style="margin-top:22px;padding:18px;border:1px solid #667a5b;border-radius:14px"><div class="eyebrow">PRZYGOTOWANIE DO NASTĘPNEJ GRY</div><h3 style="margin:8px 0">Następna rozgrywka</h3><p class="hint" id="readyResetDescription">Przenosi zachowane salda do kasy. Jeśli runda była w trakcie, zwróć graczom nowe wpłaty.</p><button type="button" class="btn primary" id="restoreReady">Przywróć stan oczekiwania</button></section><p class="hint">Przywracanie <b>zastępuje</b> bieżącą bazę i historię. Najpierw zapisz aktualną kopię JSON.</p>
 </section></div><div class="footer">Po dodaniu strony HTTPS do ekranu początkowego korzystaj z ikony „Poker Licznik” także bez sieci. Dane są zapisywane lokalnie na tym iPadzie — po zapisaniu kolejnej gry wykonaj kopię bezpieczeństwa JSON w „Ustawieniach i kopiach”. Nie czyść danych witryn Safari, jeśli chcesz zachować rozgrywkę.</div></main><div id="rosterOverlay" class="roster-overlay" role="dialog" aria-modal="true" aria-labelledby="rosterTitle"><div class="roster-dialog"><div class="roster-head"><div><div class="eyebrow">BAZA GRACZY</div><h2 id="rosterTitle">Zapisani gracze</h2><p class="hint" id="rosterDescription"></p></div><button class="btn" type="button" id="closeRoster">✕ Zamknij</button></div><form class="roster-add" id="rosterAddForm"><div class="field"><label for="rosterName">Imię lub nazwa nowego gracza</label><input id="rosterName" maxlength="40" autocomplete="off" required placeholder="np. Marek"/></div><button type="submit" class="btn primary">+ Dodaj do bazy</button></form><div id="rosterRows"></div></div></div>
-<div id="quickOverlay" class="roster-overlay" role="dialog" aria-modal="true" aria-labelledby="quickTitle">
- <div class="roster-dialog quick-dialog">
-  <div class="roster-head"><div><div class="eyebrow">NOWA ROZGRYWKA</div><h2 id="quickTitle">Szybki wybór graczy</h2><p class="hint">Zaznacz uczestników z bazy i rozpocznij nową grę jednym przyciskiem. Dotychczasowe zapisane rozgrywki pozostaną w historii.</p></div><button type="button" class="btn" id="closeQuickSelect">✕ Zamknij</button></div>
-  <div class="quick-controls"><span id="quickCount" role="status">Wybrano 0 z 12</span><div class="quick-top-actions"><button type="button" class="btn" id="quickSelectAll">Zaznacz wszystkich</button><button type="button" class="btn" id="quickSelectNone">Wyczyść wybór</button></div></div>
-  <div id="quickRosterList" class="quick-roster-list"></div>
-  <div class="quick-footer"><div id="quickHint" class="hint" aria-live="polite"></div><button type="button" class="btn primary" id="quickStart">Rozpocznij grę</button></div>
- </div>
-</div><div id="carrySelectOverlay" class="roster-overlay" role="dialog" aria-modal="true" aria-labelledby="carrySelectTitle">
+<div id="carrySelectOverlay" class="roster-overlay" role="dialog" aria-modal="true" aria-labelledby="carrySelectTitle">
 <div class="roster-dialog quick-dialog"><div class="roster-head"><div><div class="eyebrow">KONTY GRACZY</div><h2 id="carrySelectTitle">Kto gra w następnej rundzie?</h2><p class="hint">Wybierz uczestników. Salda nieobecnych i kwoty, których nie da się wydać w żetonach, pozostaną w kasie.</p></div><button class="btn" id="carryClose" type="button">✕ Zamknij</button></div>
 <div id="carrySelectList" class="quick-roster-list"></div><p class="notice" id="carrySelectSummary" aria-live="polite"></p><div class="quick-footer"><button class="btn primary" id="carryConfirm" type="button">Rozpocznij z wybranymi</button></div></div></div><div id="toast" role="status"></div>
 <script src="./storage.js"></script>
-<script src="./deal.js?v=4.7.10"></script>
+<script src="./deal.js?v=4.7.11"></script>
 <script>
 (()=>{
 'use strict';
@@ -292,7 +280,7 @@ function readLegacy(){
 
 function setInputLocked(locked){
  document.querySelector('main').inert=locked;
- for(const id of ['rosterOverlay','quickOverlay','carrySelectOverlay'])el(id).inert=locked;
+ for(const id of ['rosterOverlay','carrySelectOverlay'])el(id).inert=locked;
 }
 function showStorageError(error){
  const message=error.name==='QuotaExceededError'?'Brakuje miejsca na zapis na urządzeniu.':error.message||'Nie udało się zapisać danych na urządzeniu.';
@@ -789,51 +777,6 @@ async function renameRosterPlayer(oldName,newName){
  return commitGame(next,games,names);
 }
 
-// Szybki wybór do nowej rozgrywki. Nie dotyka historii ani statystyk.
-let quickSelected=new Set();
-function renderQuickSelect(){
- const sorted=roster.slice().sort((a,b)=>a.localeCompare(b,'pl-PL'));
- el('quickRosterList').innerHTML=sorted.length?sorted.map(name=>{
-  const selected=quickSelected.has(nameKey(name));
-  return `<label class="quick-person ${selected?'checked':''}"><input type="checkbox" data-quick-name="${encodeURIComponent(name)}" ${selected?'checked':''}><span>${escapeHtml(name)}</span></label>`;
- }).join(''):'<p class="empty">Baza graczy jest pusta. Dodaj osoby w „Ustawieniach i kopiach”.</p>';
- const count=quickSelected.size;
- el('quickCount').textContent=`Wybrano ${count} z 12 graczy`;
- const balancesHint=isCarriedDraft()
-  ?' Salda wybranych graczy trafią do puli, a pozostałe zostaną w kasie.'
-  :' Środki dostępne przed rozpoczęciem gry pozostaną w kasie.';
- el('quickHint').textContent=count===0?'Zaznacz co najmniej jednego gracza.':count>12?'Maksymalnie 12 graczy.':'Wpłaty i żetony rozpoczną się od zera.'+balancesHint;
- el('quickStart').disabled=count===0||count>12;
- el('quickSelectAll').disabled=sorted.length===0;
-}
-function openQuickSelect(){
- quickSelected=new Set(data.players.map(p=>nameKey(p.name)).filter(key=>roster.some(n=>nameKey(n)===key)));
- renderQuickSelect();
- el('quickOverlay').classList.add('visible');
-}
-function closeQuickSelect(){el('quickOverlay').classList.remove('visible');}
-el('openQuickSelect').addEventListener('click',openQuickSelect);
-el('closeQuickSelect').addEventListener('click',closeQuickSelect);
-el('quickOverlay').addEventListener('click',e=>{if(e.target===el('quickOverlay'))closeQuickSelect();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeQuickSelect();});
-el('quickRosterList').addEventListener('change',e=>{
- const box=e.target.closest('[data-quick-name]');if(!box)return;
- const key=nameKey(decodeURIComponent(box.dataset.quickName));
- if(box.checked){if(quickSelected.size>=12){box.checked=false;toast('Maksymalnie 12 graczy');return;}quickSelected.add(key);}else quickSelected.delete(key);
- renderQuickSelect();
-});
-el('quickSelectNone').addEventListener('click',()=>{quickSelected.clear();renderQuickSelect();});
-el('quickSelectAll').addEventListener('click',()=>{quickSelected=new Set(roster.slice().sort((a,b)=>a.localeCompare(b,'pl-PL')).slice(0,12).map(nameKey));renderQuickSelect();if(roster.length>12)toast('Wybrano pierwszych 12 osób — limit rozgrywki');});
-el('quickStart').addEventListener('click',async()=>{
- const names=roster.filter(n=>quickSelected.has(nameKey(n)));
- if(names.length<1||names.length>12){toast('Wybierz od 1 do 12 graczy');return;}
- if(hasDraftEntries()&&!confirm(discardDraftMessage('Rozpocząć grę z wybranym składem?')))return;
- const balances=balancesAfterDiscard(),carried=isCarriedDraft();
- const next=setupGame(names,balances,carried?data.carryFromGameId:null,name=>carried?moveToPool(balances,name):0);
- if(!await commitGame(next))return;
- closeQuickSelect();render();el('stageStart').click();
- toast(`Nowa rozgrywka: ${names.length} ${names.length===1?'gracz':'graczy'}`);
-});
 el('openRoster').addEventListener('click',()=>openRoster('manage'));
 el('closeRoster').addEventListener('click',closeRoster);
 el('rosterOverlay').addEventListener('click',e=>{if(e.target===el('rosterOverlay'))closeRoster();});
@@ -1183,7 +1126,7 @@ const BACKUP_SIZE_LIMIT=30*1024*1024;
 function backupMessage(message,warning=false){const e=el('backupFeedback');e.textContent=message;e.classList.toggle('warn',warning);e.style.display='block';}
 function createBackup(){
  // Zachowujemy także wszystkie inne pola aktualnego obiektu data, w tym ustawienia.
- const payload={format:BACKUP_FORMAT,schema:BACKUP_SCHEMA,appVersion:'4.7.10',exportedAt:new Date().toISOString(),data:JSON.parse(JSON.stringify(data)),history:JSON.parse(JSON.stringify(history)),roster:roster.slice()};
+ const payload={format:BACKUP_FORMAT,schema:BACKUP_SCHEMA,appVersion:'4.7.11',exportedAt:new Date().toISOString(),data:JSON.parse(JSON.stringify(data)),history:JSON.parse(JSON.stringify(history)),roster:roster.slice()};
  const json=JSON.stringify(payload,null,2);
  const file=new Blob([json],{type:'application/json;charset=utf-8'});
  if(file.size>BACKUP_SIZE_LIMIT)throw Error('Kopia przekracza obsługiwany rozmiar 30 MB.');
@@ -1378,15 +1321,14 @@ function canPayFromCash(){
  return !!(data.savedGameId||data.waitingForNewGame||!(data.roundStarted||data.openingDeal));
 }
 function renderCashDesk(){
- const root=el('cashDeskPanel');
- if(!canPayFromCash()){
-  root.hidden=true;
+ const root=el('cashDeskPanel'),allowed=canPayFromCash();
+ root.hidden=!allowed;
+ el('cashDeskLocked').hidden=allowed;
+ if(!allowed){
   el('cashAmount').value='';
   return;
  }
  const people=availableCash(),sel=el('cashPlayer'),previous=sel.value;
- root.hidden=!people.length&&!data.savedGameId&&!data.waitingForNewGame;
- if(root.hidden)return;
  sel.innerHTML=people.map(p=>`<option value="${encodeURIComponent(p.name)}">${escapeHtml(p.name)} — ${escapeHtml(money(p.amount/100))}</option>`).join('');
  if(people.some(p=>encodeURIComponent(p.name)===previous))sel.value=previous;
  else el('cashAmount').value='';
@@ -1517,7 +1459,7 @@ startApp();
 </script><script>
 /* Niezależny aktualizator PWA: nie modyfikuje kluczy ani zawartości localStorage. */
 (()=>{'use strict';
-const CURRENT_VERSION='4.7.10';
+const CURRENT_VERSION='4.7.11';
 const label=document.getElementById('updateStatus');
 const banner=document.getElementById('updateBanner');
 const heading=document.getElementById('updateHeading');

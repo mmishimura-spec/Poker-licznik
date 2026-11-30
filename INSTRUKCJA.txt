@@ -1,4 +1,4 @@
-Poker Licznik 4.7.10 — kasa między rundami
+Poker Licznik 4.7.11 — kasa w konfiguracji
 
 Przed aktualizacją zapisz kopię JSON. Pod tym samym adresem PWA wgraj
 wszystkie pliki z paczki, w tym deal.js, i raz otwórz aplikację
@@ -7,14 +7,16 @@ z dostępem do sieci. Rozgrywki, saldo i stan kasetki są zapisywane lokalnie.
 W „Ustawieniach i kopiach” otwórz „Konfigurację gry”. Tutaj zarządzasz
 bazą graczy i zapisujesz nominał oraz liczbę żetonów każdego koloru.
 Stan kasetki jest używany od razu przy następnym obliczeniu rozdania.
-Nowe nominały obowiązują od następnej rundy. Po powrocie do gry możesz
-utworzyć rundę przez „Szybki wybór graczy” albo „Nowa rozgrywka”.
+Nowe nominały obowiązują od następnej rundy. Przy rozpoczęciu rundy z zachowaną pulą wybierz uczestników w oknie sald.
+Po rozpoczęciu od zera możesz zmienić skład przyciskami „+ Gracz”
+i „Usuń gracza”.
 
 W etapie „Start gry i wpłaty” wybierz uczestników, wpisz wpłaty i dotknij
 „Rozdziel żetony”. Sprawdź zestawy, salda i pozostałe żetony, a następnie
 wybierz „Zatwierdź rozdanie”. Możesz również wybrać „Rozpocznij grę ręcznie”.
 
-Kasa jest dostępna przed rozpoczęciem rundy. Zatwierdzenie rozdania
+Kasa jest w „Ustawieniach i kopiach”, w sekcji „Konfiguracja gry”.
+Wypłaty są dostępne przed rozpoczęciem rundy. Zatwierdzenie rozdania
 lub przycisk „Rozpocznij grę ręcznie” blokuje wypłaty. Przejście do
 podliczania również blokuje wypłaty w niezapisanej rundzie. Kasa wraca
 po zapisaniu rozliczenia lub anulowaniu rundy.
