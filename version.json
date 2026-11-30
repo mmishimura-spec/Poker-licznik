@@ -1,8 +1,7 @@
 {
-  "version": "4.7.9",
+  "version": "4.7.10",
   "changes": [
-    "Baza graczy, kasetka i nominały mają wspólną sekcję „Konfiguracja gry”.",
-    "Każdy kolor może mieć własną wartość. Nowe nominały obowiązują od następnej rundy.",
-    "Historia i raporty zachowują wartości żetonów zapisane przy danej rozgrywce."
+    "Wypłaty z salda są dostępne przed rozpoczęciem i po zapisaniu lub anulowaniu rundy.",
+    "Pola „Gracz” i „Kwota do wypłaty” mają tę samą wysokość."
   ]
 }

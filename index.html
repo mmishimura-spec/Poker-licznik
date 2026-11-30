@@ -143,7 +143,11 @@
 .cash-panel{border:1px solid #779c71;background:#142f24;padding:20px;margin:15px 0;border-radius:17px}
 .cash-panel[hidden]{display:none!important}.cash-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
 .cash-heading h2{margin:6px 0;font-size:21px}.cash-controls{display:grid;grid-template-columns:minmax(130px,1.2fr) minmax(120px,.8fr) auto auto;gap:10px;align-items:end;margin-top:16px}
-.cash-controls .field{min-width:0}.cash-controls input,.cash-controls select{width:100%;min-height:48px;background:#0b231a;color:#f4f7ee;border:1px solid #52765e;border-radius:10px;padding:10px;font:inherit}
+.cash-controls .field{min-width:0}
+.cash-controls input,.cash-controls select{display:block;box-sizing:border-box;width:100%;height:48px;margin:0;padding:0 12px;-webkit-appearance:none;appearance:none;background:#0b231a;color:#f4f7ee;border:1px solid #52765e;border-radius:10px;font:inherit}
+.cash-controls select{padding-inline-end:34px}
+.cash-select-field{position:relative}
+.cash-select-field::after{content:"";position:absolute;pointer-events:none;right:16px;bottom:21px;width:7px;height:7px;border-right:2px solid #c9e0d1;border-bottom:2px solid #c9e0d1;transform:rotate(45deg)}
 .cash-controls button{min-height:48px}.cash-remaining{margin-top:12px;color:#e1c991;font-size:14px}
 .cash-log{margin-top:17px;border-top:1px solid #41624b;padding-top:12px}.cash-log summary{cursor:pointer;font-weight:750;color:#f0cf8e;min-height:35px}
 .cash-history-row{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px;border-bottom:1px solid #365743;padding:9px 0;font-size:13px}.cash-history-row small{color:#b8c9ba}
@@ -152,6 +156,7 @@
 #storageFeedback{max-width:950px;margin:12px auto;padding:12px 16px;border:1px solid #b48b55;border-radius:12px;background:#251f16;color:#ffe1a1}
 #storageRetry{margin-left:10px}
 #dealShortcut{margin:12px 0}
+#dealShortcut:not([hidden]){display:flex;flex-wrap:wrap;gap:10px}
 #startDealPanel{margin-bottom:12px;padding:14px;border:1px solid #46654f;border-radius:12px;background:#12271f}
 #startDealPanel summary{font-weight:750;cursor:pointer}
 #gameConfiguration{margin-bottom:16px}
@@ -161,7 +166,6 @@
 .chip-config-row input{width:100%;min-width:0}
 @media(max-width:420px){.chip-config-row>strong{grid-column:1/-1}}
 #startDealPanel .tablewrap{margin-top:8px}
-#dealActions{margin:12px 0}
 #dealFeedback{margin:8px 0}
 </style>
 </head>
@@ -172,7 +176,7 @@
 <div id="storageFeedback" role="status"><span id="storageMessage">Otwieranie danych na urządzeniu…</span><button id="storageRetry" type="button" hidden>Spróbuj ponownie</button> <button id="storageRestore" type="button" hidden>Wybierz kopię JSON</button></div>
 <input type="file" id="backupFile" accept=".json,application/json" hidden aria-label="Wybierz plik kopii JSON"/>
 <main class="shell" inert>
-<header><div class="brand"><div aria-hidden="true" class="logo">♠</div><div><div class="eyebrow">Poker • offline</div><h1>Licznik żetonów</h1><p class="sub">Na iPadzie • 5 nominałów • historia i statystyki offline</p></div></div></header><div class="version-tools"><span id="updateStatus" role="status">Wersja 4.7.9 · Sprawdzanie aktualizacji po połączeniu z internetem</span><div class="version-buttons"><button type="button" id="openBackupArea" class="btn backup-entry">⚙ Ustawienia i kopie</button><button type="button" id="checkUpdates">Sprawdź aktualizacje</button></div></div>
+<header><div class="brand"><div aria-hidden="true" class="logo">♠</div><div><div class="eyebrow">Poker • offline</div><h1>Licznik żetonów</h1><p class="sub">Na iPadzie • 5 nominałów • historia i statystyki offline</p></div></div></header><div class="version-tools"><span id="updateStatus" role="status">Wersja 4.7.10 · Sprawdzanie aktualizacji po połączeniu z internetem</span><div class="version-buttons"><button type="button" id="openBackupArea" class="btn backup-entry">⚙ Ustawienia i kopie</button><button type="button" id="checkUpdates">Sprawdź aktualizacje</button></div></div>
 <div id="updateBanner" aria-labelledby="updateHeading">
  <strong id="updateHeading">Dostępna jest aktualizacja</strong>
  <details id="updateChanges">
@@ -185,15 +189,16 @@
 <nav aria-label="Widoki aplikacji" class="main-tabs" role="tablist"><button aria-controls="view-game" aria-selected="true" class="main-tab active" data-view="game" role="tab" type="button">♠ Rozgrywka</button><button aria-controls="view-history" aria-selected="false" class="main-tab" data-view="history" role="tab" type="button">◷ Historia</button><button aria-controls="view-stats" aria-selected="false" class="main-tab" data-view="stats" role="tab" type="button">▥ Statystyki</button></nav>
 <div aria-label="Rozgrywka" class="view-container active" id="view-game" role="tabpanel"><section class="roster-bar"><div><b>Uczestnicy</b><div class="hint">Wybierz zapisane osoby do rozgrywki.</div></div><div class="quick-top-actions"><button type="button" class="btn primary" id="openQuickSelect">✓ Szybki wybór graczy</button></div></section><section class="cash-panel" id="cashDeskPanel" aria-labelledby="cashDeskTitle" hidden>
  <div class="cash-heading"><div><div class="eyebrow">KASA GRACZY</div><h2 id="cashDeskTitle">Wypłata indywidualnego salda</h2><p class="hint">Wypłać część lub całość środków jednemu graczowi. Wypłata nie jest wynikiem pokerowym i nie zmienia statystyk zakończonych gier.</p></div><span class="tag" id="cashTotal">0,00 zł</span></div>
- <div class="cash-controls"><div class="field"><label for="cashPlayer">Gracz</label><select id="cashPlayer"></select></div><div class="field"><label for="cashAmount">Kwota do wypłaty (zł)</label><input id="cashAmount" type="text" inputmode="decimal" placeholder="np. 12,50" autocomplete="off"/></div><button class="btn" type="button" id="cashAll">Całe saldo</button><button class="btn primary" type="button" id="cashPay">Potwierdź wypłatę</button></div>
+ <div class="cash-controls"><div class="field cash-select-field"><label for="cashPlayer">Gracz</label><select id="cashPlayer"></select></div><div class="field"><label for="cashAmount">Kwota do wypłaty (zł)</label><input id="cashAmount" type="text" inputmode="decimal" placeholder="np. 12,50" autocomplete="off"/></div><button class="btn" type="button" id="cashAll">Całe saldo</button><button class="btn primary" type="button" id="cashPay">Potwierdź wypłatę</button></div>
  <div class="cash-remaining" id="cashRemaining" role="status"></div>
  <details class="cash-log"><summary>Historia wypłat z kasy <span id="cashLogCount"></span></summary><div id="cashLogRows"></div></details>
  </section><section class="ready-panel hide" id="readyPanel" role="status"><div class="eyebrow">STAN GOTOWOŚCI</div><h2>Oczekiwanie na nową rozgrywkę</h2><p id="readyDescription">Ostatnia zapisana rozgrywka pozostaje w historii.</p><div class="actions"><button class="btn primary" type="button" id="readyCarry">↪ Rozpocznij z zachowaną pulą</button><button class="btn" type="button" id="readyFresh">Nowa gra od zera</button></div><p class="hint">Jeśli pieniądze graczy pozostały w kasie, użyj opcji z zachowaną pulą i wybierz uczestników. Salda nieobecnych pozostaną w rezerwie.</p></section><div class="cancel-game-bar" id="cancelGameBar"><div><strong>Przerwij bieżącą rozgrywkę</strong><div class="hint">Przeniesione salda wrócą do kasy. Nowe wpłaty zwróć graczom.</div></div><button type="button" class="btn danger" id="cancelCurrentGame">✕ Anuluj rozgrywkę</button></div><section class="stage-switch" aria-label="Etapy rozgrywki">
- <div class="stage-header"><div><span class="eyebrow">ETAPY ROZGRYWKI</span><h2 id="stageTitle">1. Start i wpłaty</h2></div><span class="tag" id="stageTag">PRZED / W TRAKCIE GRY</span></div>
+ <div class="stage-header"><div><span class="eyebrow">ETAPY ROZGRYWKI</span><h2 id="stageTitle">1. Start i wpłaty</h2></div><span class="tag" id="stageTag">PRZED GRĄ</span></div>
  <div class="stage-tabs" role="group" aria-label="Etap rozgrywki"><button type="button" id="stageStart" class="stage-tab active" aria-pressed="true">① Start gry i wpłaty</button><button type="button" id="stageEnd" class="stage-tab" aria-pressed="false">② Koniec gry i wypłaty</button></div>
  <p id="stageHelp" class="hint">Wybierz uczestników, wprowadź wpisowe oraz ewentualne dokupienia. Nie licz jeszcze żetonów końcowych.</p>
  <div id="dealShortcut" class="start-only">
   <button class="btn primary" type="button" id="previewDeal" aria-controls="startDealPanel">Rozdziel żetony</button>
+  <button class="btn" type="button" id="confirmManualDeal" aria-controls="startDealPanel">Rozpocznij grę ręcznie</button>
  </div>
  <details id="startDealPanel" class="start-only">
   <summary>Rozdział startowy żetonów</summary>
@@ -201,9 +206,6 @@
   <div id="dealSetup">
    <p id="dealStock" class="hint"></p>
    <button class="btn" type="button" id="openChipConfig">Konfiguracja kasetki</button>
-   <div class="actions" id="dealActions">
-    <button class="btn" type="button" id="confirmManualDeal">Zatwierdź start ręczny</button>
-   </div>
   </div>
   <p id="dealFeedback" class="hint" role="status"></p>
   <div id="dealResult" class="tablewrap"></div>
@@ -244,7 +246,7 @@
 <div class="roster-dialog quick-dialog"><div class="roster-head"><div><div class="eyebrow">KONTY GRACZY</div><h2 id="carrySelectTitle">Kto gra w następnej rundzie?</h2><p class="hint">Wybierz uczestników. Salda nieobecnych i kwoty, których nie da się wydać w żetonach, pozostaną w kasie.</p></div><button class="btn" id="carryClose" type="button">✕ Zamknij</button></div>
 <div id="carrySelectList" class="quick-roster-list"></div><p class="notice" id="carrySelectSummary" aria-live="polite"></p><div class="quick-footer"><button class="btn primary" id="carryConfirm" type="button">Rozpocznij z wybranymi</button></div></div></div><div id="toast" role="status"></div>
 <script src="./storage.js"></script>
-<script src="./deal.js?v=4.7.9"></script>
+<script src="./deal.js?v=4.7.10"></script>
 <script>
 (()=>{
 'use strict';
@@ -263,7 +265,7 @@ const today=()=>{
  return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
 };
 const initial=()=>({
- gameDate:today(),savedGameId:null,denoms:DENOMS.slice(),selected:1,nextId:3,bankBalances:{},withdrawals:[],requiresOpeningLimit:true,
+ gameDate:today(),savedGameId:null,denoms:DENOMS.slice(),selected:1,nextId:3,bankBalances:{},withdrawals:[],requiresOpeningLimit:true,roundStarted:false,
  players:[{id:1,name:'Gracz 1',buyin:0,rebuy:0,chips:{},carryIn:0},{id:2,name:'Gracz 2',buyin:0,rebuy:0,chips:{},carryIn:0}]
 });
 const normalizeName=n=>String(n||'').trim().replace(/\s+/g,' ');
@@ -679,7 +681,7 @@ async function bookOpening(plan){
  });
  const rows=plan.rows.map(({id,amount,rebuy,excess,counts=null})=>({id,amount,rebuy,excess,counts}));
  const next={...data,players,bankBalances:balanceRecord(balances),
-  openingDeal:{rows,remaining:plan.remaining??null}};
+  openingDeal:{rows,remaining:plan.remaining??null},roundStarted:true};
  if(!await commitGame(next))return false;
  plannedDeal=null;render();
  return true;
@@ -701,7 +703,7 @@ function validateOpeningAmounts(){
  }
 }
 async function enterCounting(){
- if(!validateOpeningAmounts())return;
+ if(writing||!validateOpeningAmounts())return;
  if(needsOpeningConfirmation()){
   el('startDealPanel').open=true;
   if(plannedDeal&&plannedDeal.fingerprint===openingFingerprint()){
@@ -710,11 +712,18 @@ async function enterCounting(){
   }
   if(!await bookManualOpening('Zatwierdzić rozdanie ręczne z limitem 10 zł na gracza?'))return;
  }
+ if(canPayFromCash()&&!data.savedGameId&&!data.waitingForNewGame){
+  if(!await commitGame({...data,roundStarted:true}))return;
+  render();
+ }
  setPhase('end');
 }
 
 el('previewDeal').addEventListener('click',planOpening);
-el('confirmManualDeal').addEventListener('click',()=>bookManualOpening('Zatwierdzić rozdanie ręczne?'));
+el('confirmManualDeal').addEventListener('click',()=>{
+ el('startDealPanel').open=true;
+ bookManualOpening('Rozpocząć grę z rozdaniem ręcznym?');
+});
 el('confirmDeal').addEventListener('click',async()=>{
  if(!plannedDeal||plannedDeal.fingerprint!==openingFingerprint())return;
  await bookOpening(plannedDeal);
@@ -1174,7 +1183,7 @@ const BACKUP_SIZE_LIMIT=30*1024*1024;
 function backupMessage(message,warning=false){const e=el('backupFeedback');e.textContent=message;e.classList.toggle('warn',warning);e.style.display='block';}
 function createBackup(){
  // Zachowujemy także wszystkie inne pola aktualnego obiektu data, w tym ustawienia.
- const payload={format:BACKUP_FORMAT,schema:BACKUP_SCHEMA,appVersion:'4.7.9',exportedAt:new Date().toISOString(),data:JSON.parse(JSON.stringify(data)),history:JSON.parse(JSON.stringify(history)),roster:roster.slice()};
+ const payload={format:BACKUP_FORMAT,schema:BACKUP_SCHEMA,appVersion:'4.7.10',exportedAt:new Date().toISOString(),data:JSON.parse(JSON.stringify(data)),history:JSON.parse(JSON.stringify(history)),roster:roster.slice()};
  const json=JSON.stringify(payload,null,2);
  const file=new Blob([json],{type:'application/json;charset=utf-8'});
  if(file.size>BACKUP_SIZE_LIMIT)throw Error('Kopia przekracza obsługiwany rozmiar 30 MB.');
@@ -1281,6 +1290,8 @@ function validateSnapshot(current,games,names){
   throw Error('Niepoprawne ustawienie rozdania startowego.');
  if(data.openingDeal!==undefined&&!validOpeningDeal(data.openingDeal,players,data.denoms))
   throw Error('Niepoprawny zapis rozdania startowego.');
+ if(data.roundStarted!==undefined&&typeof data.roundStarted!=='boolean')
+  throw Error('Niepoprawny stan rozpoczęcia rundy.');
  if(data.waitingForNewGame!==undefined&&typeof data.waitingForNewGame!=='boolean')
   throw Error('Niepoprawny stan rozgrywki.');
 
@@ -1343,7 +1354,7 @@ el('clearTestHistory').addEventListener('click',async()=>{
  const answer=prompt('Aby potwierdzić, wpisz dokładnie: USUN');
  if(answer!=='USUN'){el('resetHistoryResult').textContent='Anulowano. Historia i statystyki pozostają bez zmian.';return;}
  const {bankedGameId,openingDeal,...current}=data;
- const fresh={...current,denoms:configured().denoms.slice(),requiresOpeningLimit:true,waitingForNewGame:false,withdrawals:[],bankBalances:{},carryFromGameId:null,gameDate:today(),savedGameId:null,players:data.players.map(p=>({...p,buyin:0,rebuy:0,carryIn:0,chips:{}}))};
+ const fresh={...current,denoms:configured().denoms.slice(),requiresOpeningLimit:true,roundStarted:false,waitingForNewGame:false,withdrawals:[],bankBalances:{},carryFromGameId:null,gameDate:today(),savedGameId:null,players:data.players.map(p=>({...p,buyin:0,rebuy:0,carryIn:0,chips:{}}))};
  if(!await commitGame(fresh,[]))return;
  el('stageStart').click();
  el('historyDetail').innerHTML='';el('playerProfile').innerHTML='';el('playerProfile').classList.add('hide');
@@ -1363,8 +1374,16 @@ function cashAmountC(text,unit){
  const n=Number(whole)*100+Number((part+'00').slice(0,2));
  return validCents(n)&&n>0&&n%unit===0?n:NaN;
 }
+function canPayFromCash(){
+ return !!(data.savedGameId||data.waitingForNewGame||!(data.roundStarted||data.openingDeal));
+}
 function renderCashDesk(){
  const root=el('cashDeskPanel');
+ if(!canPayFromCash()){
+  root.hidden=true;
+  el('cashAmount').value='';
+  return;
+ }
  const people=availableCash(),sel=el('cashPlayer'),previous=sel.value;
  root.hidden=!people.length&&!data.savedGameId&&!data.waitingForNewGame;
  if(root.hidden)return;
@@ -1383,10 +1402,12 @@ function renderCashDesk(){
 }
 el('cashPlayer').addEventListener('change',()=>{el('cashAmount').value='';renderCashDesk();});
 el('cashAll').addEventListener('click',()=>{
+ if(writing||!canPayFromCash())return;
  const p=availableCash().find(r=>encodeURIComponent(r.name)===el('cashPlayer').value);
  if(p)el('cashAmount').value=(p.amount/100).toFixed(2).replace('.',',');
 });
 el('cashPay').addEventListener('click',async()=>{
+ if(writing||!canPayFromCash())return;
  const p=availableCash().find(r=>encodeURIComponent(r.name)===el('cashPlayer').value);
  if(!p){alert('Nie znaleziono salda tego gracza.');renderCashDesk();return;}
  const unit=gcd(chipUnit(data.denoms),p.amount);
@@ -1429,6 +1450,7 @@ $('goToCount').addEventListener('click',enterCounting);
 $('goToPayments').addEventListener('click',()=>setPhase('start'));
 function refreshStageSummary(){
  if(!data)return;
+ $('stageTag').textContent=root.dataset.phase==='end'?'PODLICZANIE':canPayFromCash()?'PRZED GRĄ':'W TRAKCIE GRY';
  const previewLimit=!!data.requiresOpeningLimit&&!data.openingDeal&&!data.savedGameId;
  const rows=data.players.map(p=>{
   const gross=carryC(p)+paidC(p);
@@ -1449,7 +1471,6 @@ function setPhase(phase){
  $('stageStart').classList.toggle('active',!end);$('stageEnd').classList.toggle('active',end);
  $('stageStart').setAttribute('aria-pressed',String(!end));$('stageEnd').setAttribute('aria-pressed',String(end));
  $('stageTitle').textContent=end?'2. Podliczenie i wypłaty':'1. Start i wpłaty';
- $('stageTag').textContent=end?'PO ZAKOŃCZENIU GRY':'PRZED / W TRAKCIE GRY';
  $('stageHelp').textContent=end?'Policz żetony każdego gracza i sprawdź, czy suma wypłat jest równa wspólnej puli. W razie potrzeby wróć do wpłat, aby poprawić dokupienia.':'Wybierz uczestników, wpisz wpłaty i przygotuj rozdział startowy. Po zakończeniu gry przejdź do podliczenia żetonów.';
  $('mainPhaseHeading').textContent=end?'Żetony graczy po zakończeniu gry':'Wpłaty do wspólnej puli';
  try{localStorage.setItem(phaseKey,end?'end':'start');}catch(e){}
@@ -1482,6 +1503,11 @@ async function startApp(){
   let phase='start';
   try{phase=localStorage.getItem(phaseKey)==='end'?'end':'start';}catch(error){}
   if(data.savedGameId&&!data.waitingForNewGame)phase='end';
+  if(data.roundStarted===undefined&&!data.savedGameId&&!data.waitingForNewGame&&
+     (phase==='end'||data.openingDeal||data.players.some(p=>qtyTotal(p)>0))){
+   data={...data,roundStarted:true};
+   await queueSave({data,history,roster});
+  }
   render();setPhase(phase);loaded=true;setInputLocked(false);
   el('storageFeedback').hidden=true;
  }catch(error){showStorageError(error);}
@@ -1491,7 +1517,7 @@ startApp();
 </script><script>
 /* Niezależny aktualizator PWA: nie modyfikuje kluczy ani zawartości localStorage. */
 (()=>{'use strict';
-const CURRENT_VERSION='4.7.9';
+const CURRENT_VERSION='4.7.10';
 const label=document.getElementById('updateStatus');
 const banner=document.getElementById('updateBanner');
 const heading=document.getElementById('updateHeading');
