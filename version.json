@@ -1,7 +1,6 @@
 {
-  "version": "4.7.12",
+  "version": "4.7.13",
   "changes": [
-    "Gracz, którego środki już zasilają rundę, widzi przeniesione saldo w miejscu pola wpisowego.",
-    "Dokupienia są dostępne również dla graczy z przeniesionym saldem."
+    "Wyrównano odstępy między ramkami na ekranie rozgrywki, także przy wyświetlaniu informacji o saldach."
   ]
 }

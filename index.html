@@ -130,6 +130,12 @@
 /* Anulowanie niezapisanej rozgrywki – wyraźnie poza końcowym rozliczeniem */
 .cancel-game-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;background:#241f1b;border:1px solid #6e4b43;border-radius:15px;padding:13px 17px;margin:0 0 16px}
 .cancel-game-bar .hint{margin-top:4px}.cancel-game-bar strong{font-size:14px}
+#view-game{--panel-gap:16px}
+#view-game.active{display:grid;grid-template-columns:minmax(0,1fr)}
+#view-game.active,#view-game .layout,#view-game .layout>div,#view-game .layout>aside{gap:var(--panel-gap)}
+#view-game .layout>div,#view-game .layout>aside{display:grid;grid-template-columns:minmax(0,1fr)}
+#view-game>*,#view-game .layout .panel{margin-block:0}
+
 #view-game.is-ready #cancelGameBar{display:none!important}
 
 /* 4.7: niezależne wypłaty gotówkowe z sald, poza aktywną rozgrywką */
@@ -172,7 +178,7 @@
 <div id="storageFeedback" role="status"><span id="storageMessage">Otwieranie danych na urządzeniu…</span><button id="storageRetry" type="button" hidden>Spróbuj ponownie</button> <button id="storageRestore" type="button" hidden>Wybierz kopię JSON</button></div>
 <input type="file" id="backupFile" accept=".json,application/json" hidden aria-label="Wybierz plik kopii JSON"/>
 <main class="shell" inert>
-<header><div class="brand"><div aria-hidden="true" class="logo">♠</div><div><div class="eyebrow">Poker • offline</div><h1>Licznik żetonów</h1><p class="sub">Na iPadzie • 5 nominałów • historia i statystyki offline</p></div></div></header><div class="version-tools"><span id="updateStatus" role="status">Wersja 4.7.12 · Sprawdzanie aktualizacji po połączeniu z internetem</span><div class="version-buttons"><button type="button" id="openBackupArea" class="btn backup-entry">⚙ Ustawienia i kopie</button><button type="button" id="checkUpdates">Sprawdź aktualizacje</button></div></div>
+<header><div class="brand"><div aria-hidden="true" class="logo">♠</div><div><div class="eyebrow">Poker • offline</div><h1>Licznik żetonów</h1><p class="sub">Na iPadzie • 5 nominałów • historia i statystyki offline</p></div></div></header><div class="version-tools"><span id="updateStatus" role="status">Wersja 4.7.13 · Sprawdzanie aktualizacji po połączeniu z internetem</span><div class="version-buttons"><button type="button" id="openBackupArea" class="btn backup-entry">⚙ Ustawienia i kopie</button><button type="button" id="checkUpdates">Sprawdź aktualizacje</button></div></div>
 <div id="updateBanner" aria-labelledby="updateHeading">
  <strong id="updateHeading">Dostępna jest aktualizacja</strong>
  <details id="updateChanges">
@@ -237,7 +243,7 @@
 <div class="roster-dialog quick-dialog"><div class="roster-head"><div><div class="eyebrow">KONTY GRACZY</div><h2 id="carrySelectTitle">Kto gra w następnej rundzie?</h2><p class="hint">Wybierz uczestników. Salda nieobecnych i kwoty, których nie da się wydać w żetonach, pozostaną w kasie.</p></div><button class="btn" id="carryClose" type="button">✕ Zamknij</button></div>
 <div id="carrySelectList" class="quick-roster-list"></div><p class="notice" id="carrySelectSummary" aria-live="polite"></p><div class="quick-footer"><button class="btn primary" id="carryConfirm" type="button">Rozpocznij z wybranymi</button></div></div></div><div id="toast" role="status"></div>
 <script src="./storage.js"></script>
-<script src="./deal.js?v=4.7.12"></script>
+<script src="./deal.js?v=4.7.13"></script>
 <script>
 (()=>{
 'use strict';
@@ -1140,7 +1146,7 @@ const BACKUP_SIZE_LIMIT=30*1024*1024;
 function backupMessage(message,warning=false){const e=el('backupFeedback');e.textContent=message;e.classList.toggle('warn',warning);e.style.display='block';}
 function createBackup(){
  // Zachowujemy także wszystkie inne pola aktualnego obiektu data, w tym ustawienia.
- const payload={format:BACKUP_FORMAT,schema:BACKUP_SCHEMA,appVersion:'4.7.12',exportedAt:new Date().toISOString(),data:JSON.parse(JSON.stringify(data)),history:JSON.parse(JSON.stringify(history)),roster:roster.slice()};
+ const payload={format:BACKUP_FORMAT,schema:BACKUP_SCHEMA,appVersion:'4.7.13',exportedAt:new Date().toISOString(),data:JSON.parse(JSON.stringify(data)),history:JSON.parse(JSON.stringify(history)),roster:roster.slice()};
  const json=JSON.stringify(payload,null,2);
  const file=new Blob([json],{type:'application/json;charset=utf-8'});
  if(file.size>BACKUP_SIZE_LIMIT)throw Error('Kopia przekracza obsługiwany rozmiar 30 MB.');
@@ -1473,7 +1479,7 @@ startApp();
 </script><script>
 /* Niezależny aktualizator PWA: nie modyfikuje kluczy ani zawartości localStorage. */
 (()=>{'use strict';
-const CURRENT_VERSION='4.7.12';
+const CURRENT_VERSION='4.7.13';
 const label=document.getElementById('updateStatus');
 const banner=document.getElementById('updateBanner');
 const heading=document.getElementById('updateHeading');
