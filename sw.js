@@ -1,7 +1,7 @@
-/* Poker Licznik 4.7.3 — kontrolowana aktualizacja i pamięć offline. */
-const CACHE='poker-licznik-v24-salda-473';
+/* Poker Licznik 4.7.4 — kontrolowana aktualizacja i pamięć offline. */
+const CACHE='poker-licznik-v25-zapis-474';
 const PREFIX='poker-licznik-';
-const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
+const ASSETS=['./','./index.html','./storage.js','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(async cache=>{
   for(const item of ASSETS){const res=await fetch(new Request(item,{cache:'reload'}));if(!res.ok)throw new Error('Brak zasobu: '+item);await cache.put(item,res);}

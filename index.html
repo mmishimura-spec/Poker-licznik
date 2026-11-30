@@ -145,14 +145,18 @@
 .cash-history-row{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px;border-bottom:1px solid #365743;padding:9px 0;font-size:13px}.cash-history-row small{color:#b8c9ba}
 @media(max-width:850px){.cash-controls{grid-template-columns:1fr 1fr}.cash-controls button{width:100%}}
 @media(max-width:530px){.cash-controls{grid-template-columns:1fr}.cash-history-row{grid-template-columns:1fr 1fr}}
+#storageFeedback{max-width:950px;margin:12px auto;padding:12px 16px;border:1px solid #b48b55;border-radius:12px;background:#251f16;color:#ffe1a1}
+#storageRetry{margin-left:10px}
 </style>
 </head>
 <body>
 <div id="jsRequired" style="background:#fff3cf;color:#542d00;padding:18px 22px;font:600 16px/1.5 system-ui;border-bottom:4px solid #e99526">
   Aplikacja wymaga przeglądarki Safari. Otwórz jej adres HTTPS w Safari i wybierz „Dodaj do ekranu początkowego”. Nie otwieraj pliku HTML w podglądzie aplikacji Pliki.
 </div>
-<main class="shell">
-<header><div class="brand"><div aria-hidden="true" class="logo">♠</div><div><div class="eyebrow">Poker • offline</div><h1>Licznik żetonów</h1><p class="sub">Na iPadzie • 5 nominałów • historia i statystyki offline</p></div></div></header><div class="version-tools"><span id="updateStatus" role="status">Wersja 4.7.3 · Sprawdzanie aktualizacji po połączeniu z internetem</span><div class="version-buttons"><button type="button" id="openBackupArea" class="btn backup-entry">⚙ Ustawienia i kopie</button><button type="button" id="checkUpdates">Sprawdź aktualizacje</button></div></div>
+<div id="storageFeedback" role="status"><span id="storageMessage">Otwieranie danych na urządzeniu…</span><button id="storageRetry" type="button" hidden>Spróbuj ponownie</button> <button id="storageRestore" type="button" hidden>Wybierz kopię JSON</button></div>
+<input type="file" id="backupFile" accept=".json,application/json" hidden aria-label="Wybierz plik kopii JSON"/>
+<main class="shell" inert>
+<header><div class="brand"><div aria-hidden="true" class="logo">♠</div><div><div class="eyebrow">Poker • offline</div><h1>Licznik żetonów</h1><p class="sub">Na iPadzie • 5 nominałów • historia i statystyki offline</p></div></div></header><div class="version-tools"><span id="updateStatus" role="status">Wersja 4.7.4 · Sprawdzanie aktualizacji po połączeniu z internetem</span><div class="version-buttons"><button type="button" id="openBackupArea" class="btn backup-entry">⚙ Ustawienia i kopie</button><button type="button" id="checkUpdates">Sprawdź aktualizacje</button></div></div>
 <div id="updateBanner" role="status" aria-live="polite"><div><strong id="updateHeading">Dostępna jest aktualizacja</strong><p id="updateDescription">Zapisane gry i statystyki pozostaną bez zmian.</p></div><button type="button" id="installUpdate">Zaktualizuj teraz</button></div>
 <nav aria-label="Widoki aplikacji" class="main-tabs" role="tablist"><button aria-controls="view-game" aria-selected="true" class="main-tab active" data-view="game" role="tab" type="button">♠ Rozgrywka</button><button aria-controls="view-history" aria-selected="false" class="main-tab" data-view="history" role="tab" type="button">◷ Historia</button><button aria-controls="view-stats" aria-selected="false" class="main-tab" data-view="stats" role="tab" type="button">▥ Statystyki</button></nav>
 <div aria-label="Rozgrywka" class="view-container active" id="view-game" role="tabpanel"><section class="roster-bar"><div><b>👥 Stała baza graczy</b><div class="hint">Wybierz zapisane osoby do rozgrywki. Baza pozostaje na tym iPadzie.</div></div><div class="quick-top-actions"><button type="button" class="btn primary" id="openQuickSelect">✓ Szybki wybór graczy</button><button type="button" class="btn" id="openRoster">Zarządzaj bazą</button></div></section><section class="cash-panel" id="cashDeskPanel" aria-labelledby="cashDeskTitle" hidden>
@@ -166,7 +170,7 @@
  <p id="stageHelp" class="hint">Wybierz uczestników, wprowadź wpisowe oraz ewentualne dokupienia. Nie licz jeszcze żetonów końcowych.</p>
  <div class="stage-start-summary" id="stageStartSummary" aria-live="polite"></div>
  <div class="actions stage-navigation"><button class="btn primary" type="button" id="goToCount">Przejdź do podliczenia →</button><button class="btn" id="goToPayments" type="button">← Wróć do wpłat</button><button class="btn primary" id="finish">✓ Zakończ i zapisz grę</button><button class="btn" id="reset">Nowa rozgrywka (od zera)</button><button class="btn" id="rolloverGame" type="button">↪ Nowa gra z saldami z kasy</button></div>
-</section><div class="carry-banner hide" id="carryBanner" role="status"><strong>↪ Salda początkowe graczy</strong><div id="carryDescription"></div><div class="hint">Saldo początkowe i nowe wpłaty tworzą aktywną pulę. Wynik gracza to wartość jego żetonów na koniec gry pomniejszona o saldo początkowe i nowe wpłaty.</div></div><div class="notice hide" id="bankBalanceInfo" role="status"></div><div class="layout"><div><section class="panel"><div class="top"><div><div class="eyebrow">01 / Gracze</div><h2 id="mainPhaseHeading">Wpłaty do wspólnej puli</h2></div><button class="btn primary" id="addPlayer" type="button">+ Gracz</button></div><div class="fields" style="margin-bottom:15px"><div class="field"><label for="gameDate">Data rozgrywki</label><input id="gameDate" required="" type="date"/></div><div class="field full" style="display:flex;align-items:end"><span class="tag" id="currentSaved">Rozgrywka niezapisana</span></div></div><div class="playerbar" id="playerTabs"></div><div class="fields"><div class="field name"><label for="name">Imię gracza</label><input autocomplete="off" id="name" maxlength="40"/></div><div class="field"><label for="buyin">Wpisowe (zł)</label><input id="buyin" inputmode="decimal" min="0" step="0.01" type="number"/></div><div class="field"><label for="rebuy">Dokupienia (zł)</label><input id="rebuy" inputmode="decimal" min="0" step="0.01" type="number"/></div></div><div class="top"><h2>Ilości żetonów na koniec gry</h2><button class="btn" id="clearChips">Wyzeruj żetony</button></div><p class="hint" style="margin:0 0 14px">Wpisz <b>ile sztuk</b> żetonów danego nominału ma gracz. Aplikacja liczy: <b>ilość × nominał</b>, a następnie sumuje wszystkie nominały.</p><div class="chiplist" id="chipList"></div><div class="summaryline"><span>Łączna liczba żetonów</span><strong id="playerChipCount">0 szt.</strong></div><div class="summaryline"><span>Wartość żetonów gracza (saldo na koniec)</span><strong id="playerStack">0,00 zł</strong></div><div class="summaryline"><span>Wynik gracza (wypłata − saldo startowe − nowe wpłaty)</span><strong id="playerNet">0,00 zł</strong></div><button class="btn danger" id="removePlayer" style="margin-top:14px">Usuń gracza</button></section><section class="panel"><div class="top"><div><div class="eyebrow">02 / Żetony</div><h2>Stałe nominały</h2></div></div><div class="muted" style="font-size:13px">Pięć kolorów: czerwony 5 gr, niebieski 10 gr, zielony 20 gr, czarny 50 gr i pomarańczowy 100 gr (1 zł). Wszystkie wartości są przeliczane na złote.</div><div class="nominal-edit" id="nominalBadges"></div></section></div><aside><section class="panel"><div class="eyebrow">03 / Podsumowanie</div><h2>Bilans rozgrywki</h2><div class="totals" style="margin-top:15px"><div class="stat"><div class="lab">Aktywna pula (start + wpłaty)</div><div class="value" id="totalIn">0 zł</div></div><div class="stat"><div class="lab">Wartość żetonów aktywnych</div><div class="value" id="totalOut">0 zł</div></div><div class="stat"><div class="lab">Różnica</div><div class="value" id="totalDiff">0 zł</div></div></div><div class="notice" id="integrity"></div><div class="hint">Przy przeniesieniu puli salda poprzedniej gry zostają w puli i nie są ponownie traktowane jako wpłaty. Każdy wpłaca pieniądze do jednej wspólnej puli. Po zapisaniu gry wartość żetonów zasila salda graczy. Środki można wypłacić w kasie lub przenieść do kolejnej gry.</div></section><section class="panel"><div class="sectionhead"><div><div class="eyebrow">04 / Wyniki</div><h2>Wyniki graczy</h2></div><span class="tag" id="playerCount"></span></div><div class="tablewrap"><table><thead><tr><th>Gracz</th><th>Saldo startowe</th><th>Nowe wpłaty</th><th>Wypłata z puli</th><th>Zysk / strata</th></tr></thead><tbody id="results"></tbody></table></div></section><section class="panel"><div class="eyebrow">05 / Rozliczenie</div><h2>Salda aktywnych graczy</h2><div id="settlements"></div><div class="hint">Kwoty do wypłaty wyznacza wartość żetonów każdego gracza. Nie ma przelewów między graczami. Po zapisaniu gry wypłatę gotówki potwierdź w sekcji „Kasa graczy”.</div></section></aside></div></div><div aria-label="Historia" class="view-container" id="view-history" role="tabpanel"><section class="panel"><div class="eyebrow">02 / Historia</div><h2>Historia rozgrywek</h2><p class="hint">Każdą zakończoną grę zapisz raz przyciskiem „Zakończ i zapisz grę”. Nowa gra nie usuwa historii. Wszystkie zapisane rozgrywki możesz przeglądać bezpośrednio w aplikacji.</p><div class="actions" style="margin:12px 0 18px"><button class="btn primary" id="exportHistoryCsv" type="button">⬇ Pobierz historię CSV</button></div><div class="tablewrap" id="historyList"></div><div class="hint" id="historyCount"></div><p class="hint">Przy grze z przeniesioną pulą wyniki są liczone względem indywidualnych sald początkowych i nowych wpłat — bez podwójnego liczenia tej samej gotówki.</p><div class="reset-history-panel" aria-labelledby="resetHistoryHeading"><div><h3 id="resetHistoryHeading">Przygotowanie do pierwszej rozgrywki</h3><p>Usuń zapisane gry testowe i wyzeruj statystyki. Baza graczy i ich nazwy zostaną zachowane. Wcześniej utwórz kopię JSON w „Ustawieniach i kopiach” (przycisk u góry).</p><p id="resetHistoryResult" role="status" aria-live="polite"></p></div><button class="btn danger" id="clearTestHistory" type="button">Usuń historię testową</button></div><div aria-live="polite" class="history-detail" id="historyDetail"></div></section></div><div aria-label="Statystyki" class="view-container" id="view-stats" role="tabpanel"><section class="panel" id="statsPanel"><div class="eyebrow">03 / Statystyki</div><h2>Ranking i statystyki graczy</h2><p class="hint">Statystyki ze <b>wszystkich zapisanych</b> rozgrywek. Ranking według łącznego zysku netto. Aktualizuje się automatycznie po zapisaniu gry.</p><div class="stats-overview" id="statsOverview"></div><div class="tablewrap" id="statsTable"></div><div aria-live="polite" id="playerProfile" class="profile-panel hide"></div><div class="stats-tip">Wygrana = dodatni wynik netto; remis = wynik 0 zł. Skuteczność to odsetek gier z dodatnim wynikiem. Gracze są rozpoznawani po imieniu/nazwie (bez rozróżniania wielkości liter). Używaj tej samej nazwy w kolejnych grach, aby wyniki się sumowały.</div></section></div><div aria-label="Ustawienia i kopie bezpieczeństwa" class="view-container" id="view-backup" role="region">
+</section><div class="carry-banner hide" id="carryBanner" role="status"><strong>↪ Salda początkowe graczy</strong><div id="carryDescription"></div><div class="hint">Saldo początkowe i nowe wpłaty tworzą aktywną pulę. Wynik gracza to wartość jego żetonów na koniec gry pomniejszona o saldo początkowe i nowe wpłaty.</div></div><div class="notice hide" id="bankBalanceInfo" role="status"></div><div class="layout"><div><section class="panel"><div class="top"><div><div class="eyebrow">01 / Gracze</div><h2 id="mainPhaseHeading">Wpłaty do wspólnej puli</h2></div><button class="btn primary" id="addPlayer" type="button">+ Gracz</button></div><div class="fields" style="margin-bottom:15px"><div class="field"><label for="gameDate">Data rozgrywki</label><input id="gameDate" required="" type="date"/></div><div class="field full" style="display:flex;align-items:end"><span class="tag" id="currentSaved">Rozgrywka niezapisana</span></div></div><div class="playerbar" id="playerTabs"></div><div class="fields"><div class="field name"><label for="name">Imię gracza</label><input autocomplete="off" id="name" maxlength="40"/></div><div class="field"><label for="buyin">Wpisowe (zł)</label><input id="buyin" inputmode="decimal" min="0" max="100000000" step="0.01" type="number"/></div><div class="field"><label for="rebuy">Dokupienia (zł)</label><input id="rebuy" inputmode="decimal" min="0" max="100000000" step="0.01" type="number"/></div></div><div class="top"><h2>Ilości żetonów na koniec gry</h2><button class="btn" id="clearChips">Wyzeruj żetony</button></div><p class="hint" style="margin:0 0 14px">Wpisz <b>ile sztuk</b> żetonów danego nominału ma gracz. Aplikacja liczy: <b>ilość × nominał</b>, a następnie sumuje wszystkie nominały.</p><div class="chiplist" id="chipList"></div><div class="summaryline"><span>Łączna liczba żetonów</span><strong id="playerChipCount">0 szt.</strong></div><div class="summaryline"><span>Wartość żetonów gracza (saldo na koniec)</span><strong id="playerStack">0,00 zł</strong></div><div class="summaryline"><span>Wynik gracza (wypłata − saldo startowe − nowe wpłaty)</span><strong id="playerNet">0,00 zł</strong></div><button class="btn danger" id="removePlayer" style="margin-top:14px">Usuń gracza</button></section><section class="panel"><div class="top"><div><div class="eyebrow">02 / Żetony</div><h2>Stałe nominały</h2></div></div><div class="muted" style="font-size:13px">Pięć kolorów: czerwony 5 gr, niebieski 10 gr, zielony 20 gr, czarny 50 gr i pomarańczowy 100 gr (1 zł). Wszystkie wartości są przeliczane na złote.</div><div class="nominal-edit" id="nominalBadges"></div></section></div><aside><section class="panel"><div class="eyebrow">03 / Podsumowanie</div><h2>Bilans rozgrywki</h2><div class="totals" style="margin-top:15px"><div class="stat"><div class="lab">Aktywna pula (start + wpłaty)</div><div class="value" id="totalIn">0 zł</div></div><div class="stat"><div class="lab">Wartość żetonów aktywnych</div><div class="value" id="totalOut">0 zł</div></div><div class="stat"><div class="lab">Różnica</div><div class="value" id="totalDiff">0 zł</div></div></div><div class="notice" id="integrity"></div><div class="hint">Przy przeniesieniu puli salda poprzedniej gry zostają w puli i nie są ponownie traktowane jako wpłaty. Każdy wpłaca pieniądze do jednej wspólnej puli. Po zapisaniu gry wartość żetonów zasila salda graczy. Środki można wypłacić w kasie lub przenieść do kolejnej gry.</div></section><section class="panel"><div class="sectionhead"><div><div class="eyebrow">04 / Wyniki</div><h2>Wyniki graczy</h2></div><span class="tag" id="playerCount"></span></div><div class="tablewrap"><table><thead><tr><th>Gracz</th><th>Saldo startowe</th><th>Nowe wpłaty</th><th>Wypłata z puli</th><th>Zysk / strata</th></tr></thead><tbody id="results"></tbody></table></div></section><section class="panel"><div class="eyebrow">05 / Rozliczenie</div><h2>Salda aktywnych graczy</h2><div id="settlements"></div><div class="hint">Kwoty do wypłaty wyznacza wartość żetonów każdego gracza. Nie ma przelewów między graczami. Po zapisaniu gry wypłatę gotówki potwierdź w sekcji „Kasa graczy”.</div></section></aside></div></div><div aria-label="Historia" class="view-container" id="view-history" role="tabpanel"><section class="panel"><div class="eyebrow">02 / Historia</div><h2>Historia rozgrywek</h2><p class="hint">Każdą zakończoną grę zapisz raz przyciskiem „Zakończ i zapisz grę”. Nowa gra nie usuwa historii. Wszystkie zapisane rozgrywki możesz przeglądać bezpośrednio w aplikacji.</p><div class="actions" style="margin:12px 0 18px"><button class="btn primary" id="exportHistoryCsv" type="button">⬇ Pobierz historię CSV</button></div><div class="tablewrap" id="historyList"></div><div class="hint" id="historyCount"></div><p class="hint">Przy grze z przeniesioną pulą wyniki są liczone względem indywidualnych sald początkowych i nowych wpłat — bez podwójnego liczenia tej samej gotówki.</p><div class="reset-history-panel" aria-labelledby="resetHistoryHeading"><div><h3 id="resetHistoryHeading">Przygotowanie do pierwszej rozgrywki</h3><p>Usuń zapisane gry testowe i wyzeruj statystyki. Baza graczy i ich nazwy zostaną zachowane. Wcześniej utwórz kopię JSON w „Ustawieniach i kopiach” (przycisk u góry).</p><p id="resetHistoryResult" role="status" aria-live="polite"></p></div><button class="btn danger" id="clearTestHistory" type="button">Usuń historię testową</button></div><div aria-live="polite" class="history-detail" id="historyDetail"></div></section></div><div aria-label="Statystyki" class="view-container" id="view-stats" role="tabpanel"><section class="panel" id="statsPanel"><div class="eyebrow">03 / Statystyki</div><h2>Ranking i statystyki graczy</h2><p class="hint">Statystyki ze <b>wszystkich zapisanych</b> rozgrywek. Ranking według łącznego zysku netto. Aktualizuje się automatycznie po zapisaniu gry.</p><div class="stats-overview" id="statsOverview"></div><div class="tablewrap" id="statsTable"></div><div aria-live="polite" id="playerProfile" class="profile-panel hide"></div><div class="stats-tip">Wygrana = dodatni wynik netto; remis = wynik 0 zł. Skuteczność to odsetek gier z dodatnim wynikiem. Gracze są rozpoznawani po imieniu/nazwie (bez rozróżniania wielkości liter). Używaj tej samej nazwy w kolejnych grach, aby wyniki się sumowały.</div></section></div><div aria-label="Ustawienia i kopie bezpieczeństwa" class="view-container" id="view-backup" role="region">
  <div class="backup-area-heading"><div><div class="eyebrow">STREFA ADMINISTRACYJNA</div><h2>Ustawienia i kopie bezpieczeństwa</h2><p class="hint">Oddzielone od rozgrywki, historii i statystyk. Tutaj zarządzasz archiwum danych.</p></div><button type="button" id="closeBackupArea" class="btn">← Powrót do rozgrywki</button></div>
 <section class="panel" id="backupPanel" aria-labelledby="backupTitle" style="max-width:1050px;margin:20px auto">
  <div class="eyebrow">KOPIE I ODTWARZANIE</div>
@@ -174,7 +178,7 @@
  <p class="hint">Zapisz wszystkie dane w jednym pliku JSON: bieżącą (również niezakończoną) rozgrywkę, pełną historię, bazę graczy i ustawienia gry. Przechowuj kopię w aplikacji Pliki lub iCloud Drive. Dane nie są wysyłane na serwer.</p>
  <div class="backup-grid">
   <div class="backup-card"><h3>Utwórz kopię</h3><p>Plik można zachować na tym iPadzie lub przenieść na inny. Wykonuj kopię po każdej ważnej rozgrywce.</p><button id="backupExport" type="button" class="btn primary">⬇ Utwórz kopię JSON</button></div>
-  <div class="backup-card"><h3>Przywróć kopię</h3><p>Wybierz wcześniej zapisany plik <b>Poker_Kopia_*.json</b>. Przed zastąpieniem danych zobaczysz podsumowanie i prośbę o potwierdzenie.</p><button id="backupImport" type="button" class="btn">↥ Wybierz kopię z Plików</button><input type="file" id="backupFile" accept=".json,application/json" hidden aria-label="Wybierz plik kopii JSON"/></div>
+  <div class="backup-card"><h3>Przywróć kopię</h3><p>Wybierz wcześniej zapisany plik <b>Poker_Kopia_*.json</b>. Przed zastąpieniem danych zobaczysz podsumowanie i prośbę o potwierdzenie.</p><button id="backupImport" type="button" class="btn">↥ Wybierz kopię z Plików</button></div>
  </div><div id="backupFeedback" class="backup-message" role="status" aria-live="polite"></div>
  <section class="ready-reset" style="margin-top:22px;padding:18px;border:1px solid #667a5b;border-radius:14px"><div class="eyebrow">PRZYGOTOWANIE DO NASTĘPNEJ GRY</div><h3 style="margin:8px 0">Następna rozgrywka</h3><p class="hint" id="readyResetDescription">Przenosi zachowane salda do kasy. Jeśli runda była w trakcie, zwróć graczom nowe wpłaty.</p><button type="button" class="btn primary" id="restoreReady">Przywróć stan oczekiwania</button></section><p class="hint">Przywracanie <b>zastępuje</b> bieżącą bazę i historię. Najpierw zapisz aktualną kopię JSON.</p>
 </section></div><div class="footer">Po dodaniu strony HTTPS do ekranu początkowego korzystaj z ikony „Poker Licznik” także bez sieci. Dane są zapisywane lokalnie na tym iPadzie — po zapisaniu kolejnej gry wykonaj kopię bezpieczeństwa JSON w „Ustawieniach i kopiach”. Nie czyść danych witryn Safari, jeśli chcesz zachować rozgrywkę.</div></main><div id="rosterOverlay" class="roster-overlay" role="dialog" aria-modal="true" aria-labelledby="rosterTitle"><div class="roster-dialog"><div class="roster-head"><div><div class="eyebrow">BAZA GRACZY</div><h2 id="rosterTitle">Zapisani gracze</h2><p class="hint">Dodaj do aktualnej gry, zmień nazwę lub usuń z listy. Usunięcie z bazy nie kasuje historii rozgrywek.</p></div><button class="btn" type="button" id="closeRoster">✕ Zamknij</button></div><form class="roster-add" id="rosterAddForm"><div class="field"><label for="rosterName">Imię lub nazwa nowego gracza</label><input id="rosterName" maxlength="40" autocomplete="off" required placeholder="np. Marek"/></div><button type="submit" class="btn primary">+ Dodaj do bazy</button></form><div id="rosterRows"></div></div></div>
@@ -188,25 +192,149 @@
 </div><div id="carrySelectOverlay" class="roster-overlay" role="dialog" aria-modal="true" aria-labelledby="carrySelectTitle">
 <div class="roster-dialog quick-dialog"><div class="roster-head"><div><div class="eyebrow">KONTY GRACZY</div><h2 id="carrySelectTitle">Kto gra w następnej rundzie?</h2><p class="hint">Wybierz uczestników. Salda nieobecnych oraz nadwyżki poniżej 5 gr pozostaną w kasie.</p></div><button class="btn" id="carryClose" type="button">✕ Zamknij</button></div>
 <div id="carrySelectList" class="quick-roster-list"></div><p class="notice" id="carrySelectSummary" aria-live="polite"></p><div class="quick-footer"><button class="btn primary" id="carryConfirm" type="button">Rozpocznij z wybranymi</button></div></div></div><div id="toast" role="status"></div>
+<script src="./storage.js"></script>
 <script>
-(()=>{'use strict';document.getElementById('jsRequired').style.display='none';const STORE='poker-chip-counter-five-colors-v2';const HISTORY_STORE='poker-chip-counter-five-colors-history-v1';const ROSTER_STORE='poker-chip-counter-roster-v1';const COLORS=['#d53442','#246fb1','#2b985c','#22252b','#ed891f'];const LABELS=['Czerwony','Niebieski','Zielony','Czarny','Pomarańczowy'];const DENOMS=[0.05,0.10,0.20,0.50,1];const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};const initial=()=>({gameDate:today(),savedGameId:null,denoms:DENOMS.slice(),players:[{id:1,name:'Gracz 1',buyin:0,rebuy:0,chips:{}},{id:2,name:'Gracz 2',buyin:0,rebuy:0,chips:{}}],selected:1,nextId:3});let data,storedGame=null;try{storedGame=localStorage.getItem(STORE);data=JSON.parse(storedGame)||initial();if(!data.players||!data.players.length)throw 0;data.denoms=DENOMS.slice();data.gameDate=data.gameDate||today();data.savedGameId=data.savedGameId||null;data.players.forEach(p=>{p.chips=p.chips||{};p.carryIn=Number.isSafeInteger(p.carryIn)&&p.carryIn>=0?p.carryIn:0;});data.bankBalances=(data.bankBalances&&typeof data.bankBalances==='object'&&!Array.isArray(data.bankBalances))?data.bankBalances:{};}catch(e){data=initial()}data.bankBalances=data.bankBalances||{};data.withdrawals=Array.isArray(data.withdrawals)?data.withdrawals.filter(x=>x&&typeof x.id==='string'&&typeof x.name==='string'&&typeof x.gameId==='string'&&Number.isSafeInteger(x.amount)&&x.amount>0&&['game','reserve'].includes(x.source)):[];let history=[];try{const h=JSON.parse(localStorage.getItem(HISTORY_STORE)||'[]');if(Array.isArray(h))history=h.filter(x=>x&&Array.isArray(x.players));}catch(e){}
- // W razie przerwania zapisu rozgrywka jest zamknięta tylko wtedy, gdy wpis trafił do historii.
- if(data.pendingGameId){
-  if(history.some(game=>game.id===data.pendingGameId))data.savedGameId=data.pendingGameId;
-  delete data.pendingGameId;
- }
- // Migracja bez zmiany kluczy wcześniejszych rozgrywek: nazwy z zapisanych gier i bieżących uczestników.
+(()=>{
+'use strict';
+const STORE='poker-chip-counter-five-colors-v2';
+const HISTORY_STORE='poker-chip-counter-five-colors-history-v1';
+const ROSTER_STORE='poker-chip-counter-roster-v1';
+const COLORS=['#d53442','#246fb1','#2b985c','#22252b','#ed891f'];
+const LABELS=['Czerwony','Niebieski','Zielony','Czarny','Pomarańczowy'];
+const DENOMS=[0.05,0.10,0.20,0.50,1];
+const NAME_LIMIT=40;
+const PAYMENT_LIMIT=100000000;
+const CHIP_LIMIT=1000000;
+const today=()=>{
+ const d=new Date();
+ return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+};
+const initial=()=>({
+ gameDate:today(),savedGameId:null,denoms:DENOMS.slice(),selected:1,nextId:3,bankBalances:{},withdrawals:[],
+ players:[{id:1,name:'Gracz 1',buyin:0,rebuy:0,chips:{},carryIn:0},{id:2,name:'Gracz 2',buyin:0,rebuy:0,chips:{},carryIn:0}]
+});
 const normalizeName=n=>String(n||'').trim().replace(/\s+/g,' ');
 const nameKey=n=>normalizeName(n).toLocaleLowerCase('pl-PL');
-let roster=[];
-try{const old=JSON.parse(localStorage.getItem(ROSTER_STORE)||'[]');if(Array.isArray(old))roster=old.filter(n=>typeof n==='string').map(normalizeName).filter(Boolean);}catch(e){}
-const addRosterName=name=>{name=normalizeName(name);if(!name||roster.some(n=>nameKey(n)===nameKey(name)))return false;roster.push(name);return true;};
-if(!localStorage.getItem(ROSTER_STORE)){for(const g of history)for(const p of g.players)addRosterName(p.name);for(const p of data.players)addRosterName(p.name);}
-const saveRoster=()=>{try{localStorage.setItem(ROSTER_STORE,JSON.stringify(roster));return true;}catch(e){alert('Nie udało się zapisać bazy graczy. Sprawdź pamięć iPada.');return false;}};
-saveRoster();
-const saveHistory=()=>{try{localStorage.setItem(HISTORY_STORE,JSON.stringify(history));return true;}catch(e){alert('Nie można zapisać historii. Sprawdź dostępną pamięć urządzenia.');return false;}};const el=id=>document.getElementById(id);const num=v=>Math.max(0,Number(v)||0);const money=v=>new Intl.NumberFormat('pl-PL',{style:'currency',currency:'PLN'}).format(Math.round((Number(v)||0)*100)/100);const nfmt=v=>new Intl.NumberFormat('pl-PL',{maximumFractionDigits:2}).format(v);const cents=v=>Math.round(num(v)*100);const save=()=>{try{writeGame(data);}catch(e){}};const player=()=>data.players.find(x=>x.id===data.selected)||data.players[0];const qtyTotal=p=>data.denoms.reduce((s,d)=>s+Math.max(0,Math.trunc(p.chips[String(d)]||0)),0);const stakeC=p=>data.denoms.reduce((s,d)=>s+Math.max(0,Math.trunc(p.chips[String(d)]||0))*cents(d),0);const paidC=p=>cents(p.buyin)+cents(p.rebuy);const carryC=p=>Number.isSafeInteger(p.carryIn)&&p.carryIn>=0?p.carryIn:0;const poolC=()=>data.players.reduce((s,p)=>s+paidC(p)+carryC(p),0);const netC=p=>stakeC(p)-paidC(p)-carryC(p);const reserveC=()=>Object.values(data.bankBalances||{}).reduce((s,v)=>s+(Number.isSafeInteger(v)&&v>0?v:0),0);function toast(t){let x=el('toast');x.textContent=t;x.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>x.style.display='none',2500)}function render(){const p=player();data.selected=p.id;el('playerTabs').innerHTML=data.players.map(x=>`<button type="button" class="ptab ${x.id===p.id?'active':''}" data-player="${x.id}">${escapeHtml(x.name)} ${netC(x)>0?'▲':netC(x)<0?'▼':'•'}</button>`).join('');el('name').value=p.name;el('gameDate').value=data.gameDate;el('currentSaved').textContent=data.savedGameId?'✓ Ta gra została zapisana':'Rozgrywka niezapisana';el('buyin').value=p.buyin;el('rebuy').value=p.rebuy;el('removePlayer').disabled=data.players.length<2;el('chipList').innerHTML=data.denoms.map((d,i)=>{const q=Math.max(0,Math.trunc(p.chips[String(d)]||0));return `<div class="chiprow"><div class="chip" style="background:${COLORS[i]};color:#fff">${Math.round(d*100)}</div><div class="chip-info"><div class="chip-value">${LABELS[i]} • ${Math.round(d*100)} gr</div><div class="formula">${q} szt. × ${nfmt(d)} zł</div><div class="chip-total">= ${money(q*d)}</div></div><div class="qty-wrap"><span class="qty-label">Ilość (szt.)</span><div class="countctrl"><button class="step" data-step="-1" data-denom="${d}" aria-label="Odejmij jeden żeton ${d}">−</button><input class="qty" aria-label="Liczba żetonów ${d}" data-qty="${d}" type="number" min="0" max="1000000" step="1" inputmode="numeric" value="${q}"><button class="step" data-step="1" data-denom="${d}" aria-label="Dodaj jeden żeton ${d}">+</button></div></div></div>`}).join('');el('playerChipCount').textContent=nfmt(qtyTotal(p))+' szt.';el('playerStack').textContent=money(stakeC(p)/100);let net=netC(p);el('playerNet').textContent=(net>0?'+':'')+money(net/100);el('playerNet').className=net>0?'positive':net<0?'negative':'neutral';el('nominalBadges').innerHTML=data.denoms.map((d,i)=>`<span class="nominal-badge"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${COLORS[i]};margin-right:6px"></span>${LABELS[i]} ${Math.round(d*100)} gr</span>`).join('');const ti=poolC(),to=data.players.reduce((s,p)=>s+stakeC(p),0),dif=to-ti;el('totalIn').textContent=money(ti/100);el('totalOut').textContent=money(to/100);el('totalDiff').textContent=(dif>0?'+':'')+money(dif/100);el('totalDiff').className='value '+(dif===0?'positive':'negative');el('integrity').className='notice '+(dif===0?'ok':'');el('integrity').textContent=dif===0?'✓ Pula się zgadza. Wypłaty gotówki zapisuj w kasie po zakończeniu gry.':`⚠ Rozbieżność: ${money(Math.abs(dif)/100)}. ${dif>0?'Wartość żetonów przewyższa wpłaty.':'Wpłaty przewyższają wartość żetonów.'} Sprawdź wpłaty do puli i liczbę żetonów.`;const carried=data.players.reduce((sum,p)=>sum+carryC(p),0);el('carryBanner').classList.toggle('hide',!carried);el('carryDescription').textContent=`Saldo początkowe: ${money(carried/100)} · nowe wpłaty: ${money((ti-carried)/100)} · aktualna pula: ${money(ti/100)}`;const reserve=reserveC();el('bankBalanceInfo').classList.toggle('hide',reserve===0||!!data.savedGameId);el('bankBalanceInfo').textContent='Salda poza grą: '+money(reserve/100)+' · aktywna pula: '+money(ti/100)+' · łącznie: '+money((ti+reserve)/100)+'.';const ready=!!data.waitingForNewGame;el('view-game').classList.toggle('is-ready',ready);el('readyPanel').classList.toggle('hide',!ready);const lastSaved=history.at(-1);if(ready){const sum=totalBalance(latestBalances());el('readyDescription').textContent=(lastSaved?'Ostatnia zapisana gra: '+lastSaved.date+' · ':'')+'Środki dostępne w kasie: '+money(sum/100)+'.';}updateCarryButtons();el('playerCount').textContent=`${data.players.length} graczy`;el('results').innerHTML=data.players.map(x=>{const n=netC(x);return `<tr><td>${escapeHtml(x.name)}</td><td>${money(carryC(x)/100)}</td><td>${money(paidC(x)/100)}</td><td>${money(stakeC(x)/100)}</td><td class="${n>0?'positive':n<0?'negative':''}"><b>${n>0?'+':''}${money(n/100)}</b></td></tr>`}).join('');const out=el('settlements');if(dif!==0){out.innerHTML='<p class="empty">⚠ Suma wypłat nie zgadza się ze wspólną pulą. Popraw wpisane dane przed wypłaceniem gotówki.</p>';}else{out.innerHTML=data.players.map(x=>`<div class="settle"><span><b>${escapeHtml(x.name)}</b></span><strong>${money(stakeC(x)/100)}</strong></div>`).join('');}renderHistory();renderCashDesk();document.querySelectorAll('#name,#buyin,#rebuy,#gameDate,#addPlayer,#removePlayer,#clearChips,.qty,.step').forEach(node=>node.disabled=!!data.savedGameId||ready);el('removePlayer').disabled||=data.players.length<2;save()}
-function refreshValuesWithoutLosingFocus(){const p=player();el('playerChipCount').textContent=nfmt(qtyTotal(p))+' szt.';el('playerStack').textContent=money(stakeC(p)/100);const net=netC(p);el('playerNet').textContent=(net>0?'+':'')+money(net/100);el('playerNet').className=net>0?'positive':net<0?'negative':'neutral';const ti=poolC(),to=data.players.reduce((s,x)=>s+stakeC(x),0),dif=to-ti;el('totalIn').textContent=money(ti/100);el('totalOut').textContent=money(to/100);el('totalDiff').textContent=(dif>0?'+':'')+money(dif/100);el('totalDiff').className='value '+(dif===0?'positive':'negative');el('integrity').className='notice '+(dif===0?'ok':'');el('integrity').textContent=dif===0?'✓ Pula się zgadza. Wypłaty gotówki zapisuj w kasie po zakończeniu gry.':`⚠ Rozbieżność: ${money(Math.abs(dif)/100)}. Sprawdź wpłaty do puli i liczbę żetonów.`;el('results').innerHTML=data.players.map(x=>{let n=netC(x);return `<tr><td>${escapeHtml(x.name)}</td><td>${money(carryC(x)/100)}</td><td>${money(paidC(x)/100)}</td><td>${money(stakeC(x)/100)}</td><td class="${n>0?'positive':n<0?'negative':''}"><b>${n>0?'+':''}${money(n/100)}</b></td></tr>`}).join('');el('settlements').innerHTML=dif===0?data.players.map(x=>`<div class="settle"><span><b>${escapeHtml(x.name)}</b></span><strong>${money(stakeC(x)/100)}</strong></div>`).join(''):'<p class="empty">⚠ Suma wypłat nie zgadza się ze wspólną pulą. Sprawdź dane.</p>';updateCarryButtons();save();}function escapeHtml(str){return String(str).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function updateFields(){const p=player();const typed=normalizeName(el('name').value)||`Gracz ${p.id}`;if(nameKey(typed)!==nameKey(p.name)){if(roster.some(n=>nameKey(n)===nameKey(typed))){toast('Ta nazwa jest już w bazie. Użyj przycisku Baza graczy.');el('name').value=p.name;}else if(!renameRosterPlayer(p.name,typed)){el('name').value=p.name;}}p.buyin=Math.round(num(el('buyin').value)*100)/100;p.rebuy=Math.round(num(el('rebuy').value)*100)/100;render()}
-el('playerTabs').addEventListener('click',e=>{const b=e.target.closest('[data-player]');if(b){data.selected=Number(b.dataset.player);render()}});['name','buyin','rebuy'].forEach(id=>{el(id).addEventListener('change',updateFields);el(id).addEventListener('blur',updateFields)});el('chipList').addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(!b)return;const d=b.dataset.denom,p=player();p.chips[d]=Math.max(0,Math.min(1000000,Math.trunc(p.chips[d]||0)+Number(b.dataset.step)));render()});el('chipList').addEventListener('input',e=>{const input=e.target.closest('[data-qty]');if(!input)return;player().chips[input.dataset.qty]=Math.max(0,Math.min(1000000,Math.trunc(num(input.value))));refreshValuesWithoutLosingFocus()});el('chipList').addEventListener('change',e=>{if(e.target.closest('[data-qty]'))render()});el('addPlayer').addEventListener('click',openRoster);el('removePlayer').addEventListener('click',()=>{
+let data,history,roster,store,revision,saved;
+let loaded=false,writing=false,importing=false,reloadRequired=false,writeQueue=Promise.resolve();
+
+function readLegacy(){
+ const read=(key,fallback)=>{
+  const raw=localStorage.getItem(key);
+  if(raw===null)return fallback;
+  try{return JSON.parse(raw);}
+  catch(error){throw Error('Nie można odczytać poprzedniego zapisu. Dotychczasowe dane pozostają na urządzeniu.');}
+ };
+ const oldData=read(STORE,initial()),oldHistory=read(HISTORY_STORE,[]);
+ const oldRoster=read(ROSTER_STORE,null);
+ if(!Array.isArray(oldData?.players)||!Array.isArray(oldHistory)||oldHistory.some(g=>!Array.isArray(g?.players)))
+  throw Error('Poprzedni zapis ma nieprawidłową strukturę.');
+ const names=oldRoster??[...new Map(
+  [...oldHistory.flatMap(g=>g.players),...oldData.players].map(p=>[nameKey(p.name),normalizeName(p.name)])
+ ).values()];
+ return validateSnapshot(oldData,oldHistory,names);
+}
+
+function setInputLocked(locked){
+ document.querySelector('main').inert=locked;
+ for(const id of ['rosterOverlay','quickOverlay','carrySelectOverlay'])el(id).inert=locked;
+}
+function showStorageError(error){
+ const message=error.name==='QuotaExceededError'?'Brakuje miejsca na zapis na urządzeniu.':error.message||'Nie udało się zapisać danych na urządzeniu.';
+ reloadRequired=error.name==='StaleSnapshotError';
+ el('storageRetry').textContent=reloadRequired?'Wczytaj aktualny zapis':'Spróbuj ponownie';
+ el('storageMessage').textContent=message;
+ el('storageFeedback').hidden=false;
+ el('storageRetry').hidden=false;
+ el('storageRestore').hidden=loaded;
+ return message;
+}
+function queueSave(snapshot){
+ const task=writeQueue.then(async()=>{
+  const changes={};
+  for(const key of ['data','history','roster']){
+   if(snapshot[key]!==saved[key])changes[key]=snapshot[key];
+  }
+  if(Object.keys(changes).length)revision=await store.write(revision,changes);
+  saved=snapshot;
+  el('storageFeedback').hidden=true;
+ });
+ writeQueue=task.catch(()=>{});
+ return task;
+}
+function saveDraft(next){
+ data=next;
+ queueSave({data,history,roster}).catch(showStorageError);
+}
+async function commitGame(next,nextHistory=history,nextRoster=roster,onError=alert){
+ if(writing)return false;
+ writing=true;
+ setInputLocked(true);
+ try{
+  await queueSave({data:next,history:nextHistory,roster:nextRoster});
+  data=next;history=nextHistory;roster=nextRoster;
+  return true;
+ }catch(error){onError(showStorageError(error));return false;}
+ finally{writing=false;setInputLocked(false);}
+}
+const el=id=>document.getElementById(id);const num=v=>Math.max(0,Number(v)||0);const money=v=>new Intl.NumberFormat('pl-PL',{style:'currency',currency:'PLN'}).format(Math.round((Number(v)||0)*100)/100);const nfmt=v=>new Intl.NumberFormat('pl-PL',{maximumFractionDigits:2}).format(v);const cents=v=>Math.round(num(v)*100);const player=()=>data.players.find(x=>x.id===data.selected)||data.players[0];const qtyTotal=p=>data.denoms.reduce((s,d)=>s+Math.max(0,Math.trunc(p.chips[String(d)]||0)),0);const stakeC=p=>data.denoms.reduce((s,d)=>s+Math.max(0,Math.trunc(p.chips[String(d)]||0))*cents(d),0);const paidC=p=>cents(p.buyin)+cents(p.rebuy);const carryC=p=>Number.isSafeInteger(p.carryIn)&&p.carryIn>=0?p.carryIn:0;const poolC=()=>data.players.reduce((s,p)=>s+paidC(p)+carryC(p),0);const netC=p=>stakeC(p)-paidC(p)-carryC(p);const reserveC=()=>Object.values(data.bankBalances||{}).reduce((s,v)=>s+(Number.isSafeInteger(v)&&v>0?v:0),0);function toast(t){let x=el('toast');x.textContent=t;x.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>x.style.display='none',2500)}function render(){const p=player();el('playerTabs').innerHTML=data.players.map(x=>`<button type="button" class="ptab ${x.id===p.id?'active':''}" data-player="${x.id}">${escapeHtml(x.name)} ${netC(x)>0?'▲':netC(x)<0?'▼':'•'}</button>`).join('');el('name').value=p.name;el('gameDate').value=data.gameDate;el('currentSaved').textContent=data.savedGameId?'✓ Ta gra została zapisana':'Rozgrywka niezapisana';el('buyin').value=p.buyin;el('rebuy').value=p.rebuy;el('removePlayer').disabled=data.players.length<2;el('chipList').innerHTML=data.denoms.map((d,i)=>{const q=Math.max(0,Math.trunc(p.chips[String(d)]||0));return `<div class="chiprow"><div class="chip" style="background:${COLORS[i]};color:#fff">${Math.round(d*100)}</div><div class="chip-info"><div class="chip-value">${LABELS[i]} • ${Math.round(d*100)} gr</div><div class="formula">${q} szt. × ${nfmt(d)} zł</div><div class="chip-total">= ${money(q*d)}</div></div><div class="qty-wrap"><span class="qty-label">Ilość (szt.)</span><div class="countctrl"><button class="step" data-step="-1" data-denom="${d}" aria-label="Odejmij jeden żeton ${d}">−</button><input class="qty" aria-label="Liczba żetonów ${d}" data-qty="${d}" type="number" min="0" max="1000000" step="1" inputmode="numeric" value="${q}"><button class="step" data-step="1" data-denom="${d}" aria-label="Dodaj jeden żeton ${d}">+</button></div></div></div>`}).join('');el('playerChipCount').textContent=nfmt(qtyTotal(p))+' szt.';el('playerStack').textContent=money(stakeC(p)/100);let net=netC(p);el('playerNet').textContent=(net>0?'+':'')+money(net/100);el('playerNet').className=net>0?'positive':net<0?'negative':'neutral';el('nominalBadges').innerHTML=data.denoms.map((d,i)=>`<span class="nominal-badge"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${COLORS[i]};margin-right:6px"></span>${LABELS[i]} ${Math.round(d*100)} gr</span>`).join('');const ti=poolC(),to=data.players.reduce((s,p)=>s+stakeC(p),0),dif=to-ti;el('totalIn').textContent=money(ti/100);el('totalOut').textContent=money(to/100);el('totalDiff').textContent=(dif>0?'+':'')+money(dif/100);el('totalDiff').className='value '+(dif===0?'positive':'negative');el('integrity').className='notice '+(dif===0?'ok':'');el('integrity').textContent=dif===0?'✓ Pula się zgadza. Wypłaty gotówki zapisuj w kasie po zakończeniu gry.':`⚠ Rozbieżność: ${money(Math.abs(dif)/100)}. ${dif>0?'Wartość żetonów przewyższa wpłaty.':'Wpłaty przewyższają wartość żetonów.'} Sprawdź wpłaty do puli i liczbę żetonów.`;const carried=data.players.reduce((sum,p)=>sum+carryC(p),0);el('carryBanner').classList.toggle('hide',!carried);el('carryDescription').textContent=`Saldo początkowe: ${money(carried/100)} · nowe wpłaty: ${money((ti-carried)/100)} · aktualna pula: ${money(ti/100)}`;const reserve=reserveC();el('bankBalanceInfo').classList.toggle('hide',reserve===0||!!data.savedGameId);el('bankBalanceInfo').textContent='Salda poza grą: '+money(reserve/100)+' · aktywna pula: '+money(ti/100)+' · łącznie: '+money((ti+reserve)/100)+'.';const ready=!!data.waitingForNewGame;el('view-game').classList.toggle('is-ready',ready);el('readyPanel').classList.toggle('hide',!ready);const lastSaved=history.at(-1);if(ready){const sum=totalBalance(latestBalances());el('readyDescription').textContent=(lastSaved?'Ostatnia zapisana gra: '+lastSaved.date+' · ':'')+'Środki dostępne w kasie: '+money(sum/100)+'.';}updateCarryButtons();el('playerCount').textContent=`${data.players.length} graczy`;el('results').innerHTML=data.players.map(x=>{const n=netC(x);return `<tr><td>${escapeHtml(x.name)}</td><td>${money(carryC(x)/100)}</td><td>${money(paidC(x)/100)}</td><td>${money(stakeC(x)/100)}</td><td class="${n>0?'positive':n<0?'negative':''}"><b>${n>0?'+':''}${money(n/100)}</b></td></tr>`}).join('');const out=el('settlements');if(dif!==0){out.innerHTML='<p class="empty">⚠ Suma wypłat nie zgadza się ze wspólną pulą. Popraw wpisane dane przed wypłaceniem gotówki.</p>';}else{out.innerHTML=data.players.map(x=>`<div class="settle"><span><b>${escapeHtml(x.name)}</b></span><strong>${money(stakeC(x)/100)}</strong></div>`).join('');}renderHistory();renderCashDesk();document.querySelectorAll('#name,#buyin,#rebuy,#gameDate,#addPlayer,#removePlayer,#clearChips,.qty,.step').forEach(node=>node.disabled=!!data.savedGameId||ready);el('removePlayer').disabled||=data.players.length<2;refreshStageSummary()}
+function refreshValuesWithoutLosingFocus(){const p=player();el('playerChipCount').textContent=nfmt(qtyTotal(p))+' szt.';el('playerStack').textContent=money(stakeC(p)/100);const net=netC(p);el('playerNet').textContent=(net>0?'+':'')+money(net/100);el('playerNet').className=net>0?'positive':net<0?'negative':'neutral';const ti=poolC(),to=data.players.reduce((s,x)=>s+stakeC(x),0),dif=to-ti;el('totalIn').textContent=money(ti/100);el('totalOut').textContent=money(to/100);el('totalDiff').textContent=(dif>0?'+':'')+money(dif/100);el('totalDiff').className='value '+(dif===0?'positive':'negative');el('integrity').className='notice '+(dif===0?'ok':'');el('integrity').textContent=dif===0?'✓ Pula się zgadza. Wypłaty gotówki zapisuj w kasie po zakończeniu gry.':`⚠ Rozbieżność: ${money(Math.abs(dif)/100)}. Sprawdź wpłaty do puli i liczbę żetonów.`;el('results').innerHTML=data.players.map(x=>{let n=netC(x);return `<tr><td>${escapeHtml(x.name)}</td><td>${money(carryC(x)/100)}</td><td>${money(paidC(x)/100)}</td><td>${money(stakeC(x)/100)}</td><td class="${n>0?'positive':n<0?'negative':''}"><b>${n>0?'+':''}${money(n/100)}</b></td></tr>`}).join('');el('settlements').innerHTML=dif===0?data.players.map(x=>`<div class="settle"><span><b>${escapeHtml(x.name)}</b></span><strong>${money(stakeC(x)/100)}</strong></div>`).join(''):'<p class="empty">⚠ Suma wypłat nie zgadza się ze wspólną pulą. Sprawdź dane.</p>';updateCarryButtons();refreshStageSummary();}function escapeHtml(str){return String(str).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function newPlayerName(value){
+ const name=normalizeName(value);
+ if(!name){toast('Wpisz nazwę gracza.');return null;}
+ if(name.length>NAME_LIMIT){toast('Nazwa może mieć najwyżej '+NAME_LIMIT+' znaków.');return null;}
+ return name;
+}
+function updatePlayer(next){
+ saveDraft({...data,players:data.players.map(p=>p.id===next.id?next:p)});
+}
+el('name').addEventListener('change',async()=>{
+ if(writing||data.savedGameId||data.waitingForNewGame)return;
+ const p=player(),typed=newPlayerName(el('name').value);
+ if(typed&&nameKey(typed)!==nameKey(p.name)){
+  if(await renameRosterPlayer(p.name,typed)){renderRoster();render();return;}
+ }
+ el('name').value=p.name;
+});
+for(const field of ['buyin','rebuy']){
+ el(field).addEventListener('change',()=>{
+  if(writing||data.savedGameId||data.waitingForNewGame)return;
+  const input=el(field),p=player(),amount=Number(input.value);
+  if(input.validity.badInput||!validPayment(amount)){
+   toast('Wpisz kwotę od 0 do 100 000 000 zł z dokładnością do 1 gr.');
+   input.value=p[field];return;
+  }
+  if(amount!==p[field]){
+   updatePlayer({...p,[field]:amount});
+   render();
+  }
+ });
+}
+el('playerTabs').addEventListener('click',e=>{
+ const b=e.target.closest('[data-player]');
+ if(!b||writing)return;
+ const selected=Number(b.dataset.player);
+ if(selected===data.selected)return;
+ saveDraft({...data,selected});render();
+});
+function setChipCount(denom,value){
+ const p=player();
+ const amount=Math.min(CHIP_LIMIT,Math.trunc(num(value)));
+ if(amount!==(p.chips[denom]||0))updatePlayer({...p,chips:{...p.chips,[denom]:amount}});
+}
+el('chipList').addEventListener('click',e=>{
+ const b=e.target.closest('[data-step]');
+ if(!b||writing||data.savedGameId)return;
+ const d=b.dataset.denom;
+ setChipCount(d,(player().chips[d]||0)+Number(b.dataset.step));render();
+});
+el('chipList').addEventListener('input',e=>{
+ const input=e.target.closest('[data-qty]');
+ if(!input||writing||data.savedGameId)return;
+ setChipCount(input.dataset.qty,input.value);refreshValuesWithoutLosingFocus();
+});
+el('chipList').addEventListener('change',e=>{if(e.target.closest('[data-qty]'))render()});
+el('addPlayer').addEventListener('click',openRoster);
+el('removePlayer').addEventListener('click',async()=>{
  if(data.savedGameId||data.waitingForNewGame||data.players.length<=1)return;
  const p=player(), carried=carryC(p);
  const details=(carried?' Saldo początkowe wróci do kasy.':'')+(paidC(p)?' Zwróć graczowi jego nowe wpłaty przed usunięciem.':'');
@@ -214,17 +342,22 @@ el('playerTabs').addEventListener('click',e=>{const b=e.target.closest('[data-pl
  const balances=reserveBalances();
  changeBalance(balances,p.name,carried);
  const players=data.players.filter(x=>x.id!==p.id);
- if(commitGame({...data,players,selected:players[0].id,bankBalances:balanceRecord(balances)})){
-  render();refreshStageSummary();
+ if(await commitGame({...data,players,selected:players[0].id,bankBalances:balanceRecord(balances)})){
+  render();
  }
-});el('clearChips').addEventListener('click',()=>{if(!confirm(`Wyzerować żetony gracza „${player().name}”?`))return;player().chips={};render()});el('reset').addEventListener('click',()=>{
+});
+el('clearChips').addEventListener('click',()=>{
+ if(writing||data.savedGameId||!confirm(`Wyzerować żetony gracza „${player().name}”?`))return;
+ updatePlayer({...player(),chips:{}});render();
+});
+el('reset').addEventListener('click',async()=>{
  const balances=balancesAfterDiscard();
  const amount=totalBalance(balances);
  if(amount&&!confirm('Nowa gra od zera. Zachowane salda ('+money(amount/100)+') pozostaną w kasie do wypłaty lub przeniesienia. Kontynuować?'))return;
  if(hasDraftEntries()&&!confirm(discardDraftMessage('Rozpocząć nową grę od zera?')))return;
  const players=data.players.map(p=>({...p,buyin:0,rebuy:0,chips:{},carryIn:0}));
  const next={...initial(),withdrawals:data.withdrawals,bankBalances:balanceRecord(balances),players,selected:players[0].id,nextId:data.nextId};
- if(!commitGame(next))return;
+ if(!await commitGame(next))return;
  render();el('stageStart').click();
  toast('Rozpoczęto nową rozgrywkę od zera.');
 });
@@ -280,20 +413,6 @@ function discardDraftMessage(question){
  const paid=data.players.reduce((sum,p)=>sum+paidC(p),0);
  return question+' Wpisane wpłaty i żetony zostaną wyzerowane.'+(paid?' Zwróć graczom nowe wpłaty ('+money(paid/100)+') przed kontynuowaniem.':'');
 }
-function writeGame(next){
- const value=JSON.stringify(next);
- if(localStorage.getItem(STORE)!==storedGame)throw Error('Dane zmieniły się w innym oknie. Otwórz ponownie aplikację, aby zobaczyć aktualne salda.');
- if(value===storedGame)return;
- try{localStorage.setItem(STORE,value);}
- catch(e){throw Error('Nie udało się zapisać zmiany na urządzeniu. Spróbuj ponownie.');}
- storedGame=value;
-}
-function commitGame(next){
- try{writeGame(next);}
- catch(e){alert(e.message);return false;}
- data=next;
- return true;
-}
 function canCarry(){
  return !hasDraftEntries()&&(data.savedGameId||data.waitingForNewGame||data.players.every(p=>!carryC(p)))&&
   [...latestBalances().values()].some(b=>chipAmount(b.amount)>0);
@@ -347,7 +466,7 @@ el('carrySelectList').addEventListener('change',e=>{
 });
 el('carryClose').addEventListener('click',()=>el('carrySelectOverlay').classList.remove('visible'));
 el('carrySelectOverlay').addEventListener('click',e=>{if(e.target===el('carrySelectOverlay'))el('carrySelectOverlay').classList.remove('visible')});
-el('carryConfirm').addEventListener('click',()=>{
+el('carryConfirm').addEventListener('click',async()=>{
  if(!canCarry())return;
  const balances=latestBalances();
  const rows=[...balances.values()].filter(b=>chipAmount(b.amount)>0);
@@ -358,7 +477,7 @@ el('carryConfirm').addEventListener('click',()=>{
  const next=setupGame(names,balances,from,name=>moveToPool(balances,name));
  const amount=next.players.reduce((sum,p)=>sum+carryC(p),0), reserved=totalBalance(balances);
  if(!confirm(`Rozpocząć rundę z pulą ${money(amount/100)}? W kasie pozostanie ${money(reserved/100)}.`))return;
- if(!commitGame(next))return;
+ if(!await commitGame(next))return;
  el('carrySelectOverlay').classList.remove('visible');
  render();el('stageStart').click();
  toast('Przeniesiono '+money(amount/100)+' do aktywnej puli.');
@@ -376,7 +495,7 @@ function renderRoster(){
 }
 function openRoster(){renderRoster();el('rosterOverlay').classList.add('visible');el('rosterName').focus();}
 function closeRoster(){el('rosterOverlay').classList.remove('visible');}
-function chooseRosterPlayer(name){
+async function chooseRosterPlayer(name){
  if(data.savedGameId||data.waitingForNewGame){toast('Najpierw rozpocznij nową rozgrywkę');return;}
  if(rosterParticipant(name)){toast('Ta osoba jest już w rozgrywce');return;}
  if(data.players.length>=12){toast('Maksymalnie 12 graczy');return;}
@@ -387,33 +506,30 @@ function chooseRosterPlayer(name){
  const p={id,name,buyin:0,rebuy:0,chips:{},carryIn:carried};
  if(unused>=0)players[unused]=p;else players.push(p);
  const next={...data,players,selected:id,nextId:unused>=0?data.nextId:id+1,bankBalances:balanceRecord(balances)};
- if(!commitGame(next))return;
- render();renderRoster();refreshStageSummary();
+ if(!await commitGame(next))return;
+ render();renderRoster();
  toast('Dodano do gry: '+name+(carried?' · przeniesiono '+money(carried/100):''));
 }
-function renameRosterPlayer(oldName,newName){
- oldName=normalizeName(oldName);newName=normalizeName(newName);
- if(!newName||nameKey(oldName)===nameKey(newName))return false;
- if(roster.some(n=>nameKey(n)===nameKey(newName))){toast('Taka nazwa już istnieje w bazie');return false;}
- const idx=roster.findIndex(n=>nameKey(n)===nameKey(oldName));
- if(idx>=0)roster[idx]=newName;else addRosterName(newName);
- // Wcześniejsze rozgrywki należą do tej samej osoby, także po zmianie jej nazwy.
- const changed=[];
- for(const g of history)for(const p of g.players)if(nameKey(p.name)===nameKey(oldName)){changed.push([p,p.name]);p.name=newName;}
- if(changed.length && !saveHistory()){
-  for(const [p,n] of changed)p.name=n;
-  if(idx>=0)roster[idx]=oldName;else roster=roster.filter(n=>nameKey(n)!==nameKey(newName));
-  return false;
+async function renameRosterPlayer(oldName,newName){
+ if(writing)return false;
+ const oldKey=nameKey(oldName),newKey=nameKey(newName);
+ if(oldKey===newKey)return false;
+ const balances=reserveBalances();
+ if(roster.some(n=>nameKey(n)===newKey)||rosterParticipant(newName)||balances.has(newKey)||
+    data.withdrawals.some(w=>nameKey(w.name)===newKey)||history.some(g=>g.players.some(p=>nameKey(p.name)===newKey))){
+  toast('Ta nazwa jest już przypisana do gracza.');return false;
  }
- const balances=reserveBalances(),oldBalance=balances.get(nameKey(oldName));
+ const updateName=p=>nameKey(p.name)===oldKey?{...p,name:newName}:p;
+ const oldBalance=balances.get(oldKey);
  if(oldBalance){
-  balances.delete(nameKey(oldName));
+  balances.delete(oldKey);
   changeBalance(balances,newName,oldBalance.amount);
-  data.bankBalances=balanceRecord(balances);
  }
- for(const p of data.players)if(nameKey(p.name)===nameKey(oldName))p.name=newName;
- for(const payment of data.withdrawals||[])if(nameKey(payment.name)===nameKey(oldName))payment.name=newName;
- saveRoster();save();renderRoster();return true;
+ const next={...data,players:data.players.map(updateName),withdrawals:data.withdrawals.map(updateName),bankBalances:balanceRecord(balances)};
+ const games=history.some(g=>g.players.some(p=>nameKey(p.name)===oldKey))
+  ?history.map(g=>({...g,players:g.players.map(updateName)})):history;
+ const names=[...roster.filter(n=>nameKey(n)!==oldKey),newName];
+ return commitGame(next,games,names);
 }
 
 // Szybki wybór do nowej rozgrywki. Nie dotyka historii ani statystyk.
@@ -451,13 +567,13 @@ el('quickRosterList').addEventListener('change',e=>{
 });
 el('quickSelectNone').addEventListener('click',()=>{quickSelected.clear();renderQuickSelect();});
 el('quickSelectAll').addEventListener('click',()=>{quickSelected=new Set(roster.slice().sort((a,b)=>a.localeCompare(b,'pl-PL')).slice(0,12).map(nameKey));renderQuickSelect();if(roster.length>12)toast('Wybrano pierwszych 12 osób — limit rozgrywki');});
-el('quickStart').addEventListener('click',()=>{
+el('quickStart').addEventListener('click',async()=>{
  const names=roster.filter(n=>quickSelected.has(nameKey(n)));
  if(names.length<1||names.length>12){toast('Wybierz od 1 do 12 graczy');return;}
  if(hasDraftEntries()&&!confirm(discardDraftMessage('Rozpocząć grę z wybranym składem?')))return;
  const balances=balancesAfterDiscard(),carried=isCarriedDraft();
  const next=setupGame(names,balances,carried?data.carryFromGameId:null,name=>carried?moveToPool(balances,name):0);
- if(!commitGame(next))return;
+ if(!await commitGame(next))return;
  closeQuickSelect();render();el('stageStart').click();
  toast(`Nowa rozgrywka: ${names.length} ${names.length===1?'gracz':'graczy'}`);
 });
@@ -465,30 +581,34 @@ el('openRoster').addEventListener('click',openRoster);
 el('closeRoster').addEventListener('click',closeRoster);
 el('rosterOverlay').addEventListener('click',e=>{if(e.target===el('rosterOverlay'))closeRoster();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeRoster();});
-el('rosterAddForm').addEventListener('submit',e=>{
- e.preventDefault();const name=normalizeName(el('rosterName').value);
+el('rosterAddForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const name=newPlayerName(el('rosterName').value);
  if(!name)return;
- if(!addRosterName(name)){toast('Ta osoba jest już w bazie');return;}
- saveRoster();el('rosterName').value='';renderRoster();toast('Dodano do bazy: '+name);
+ if(roster.some(n=>nameKey(n)===nameKey(name))){toast('Ta osoba jest już w bazie');return;}
+ if(!await commitGame(data,history,[...roster,name]))return;
+ el('rosterName').value='';renderRoster();toast('Dodano do bazy: '+name);
 });
-el('rosterRows').addEventListener('click',e=>{
+el('rosterRows').addEventListener('click',async e=>{
  const b=e.target.closest('[data-roster-action]');if(!b)return;
  const action=b.dataset.rosterAction,name=decodeURIComponent(b.dataset.name);
- if(action==='choose'){chooseRosterPlayer(name);return;}
+ if(action==='choose'){await chooseRosterPlayer(name);return;}
  if(action==='rename'){
   const next=prompt('Nowa nazwa gracza (zmieni się również w zapisanej historii):',name);
   if(next===null)return;
-  const normalized=normalizeName(next);
-  if(!normalized){toast('Nazwa nie może być pusta');return;}
-  if(nameKey(next)===nameKey(name))return;
+  const normalized=newPlayerName(next);
+  if(!normalized||nameKey(normalized)===nameKey(name))return;
   if(!confirm(`Zmienić nazwę „${name}” na „${normalized}” również we wszystkich zapisanych grach?`))return;
-  if(renameRosterPlayer(name,normalized)){render();toast('Zmieniono nazwę i połączono dotychczasowe statystyki');}return;
+  if(await renameRosterPlayer(name,normalized)){renderRoster();render();toast('Zapisano zmianę nazwy gracza.');}
+  return;
  }
  if(action==='delete'){
   if(!confirm(`Usunąć „${name}” z bazy? Historia rozgrywek pozostanie bez zmian.`))return;
-  roster=roster.filter(n=>nameKey(n)!==nameKey(name));saveRoster();renderRoster();toast('Usunięto z bazy (bez kasowania historii)');
+  if(!await commitGame(data,history,roster.filter(n=>nameKey(n)!==nameKey(name))))return;
+  renderRoster();toast('Usunięto z bazy.');
  }
 });
+
 function getStatistics(){
  const byName=new Map();
  let totalPool=0;
@@ -573,16 +693,22 @@ el('playerProfile').addEventListener('click',async e=>{
 });
 
 function renderHistory(){renderStatistics();const root=el('historyList');el('historyCount').textContent=`Zapisanych rozgrywek: ${history.length}`;if(!history.length){root.innerHTML='<p class="empty">Brak zapisanych gier. Zakończ pierwszą grę, aby dodać ją do archiwum.</p>';return;}root.innerHTML='<table class="history-table"><thead><tr><th>Data</th><th>Gracze</th><th>Pula</th><th>Bilans</th><th>Szczegóły</th></tr></thead><tbody>'+history.slice().reverse().map(g=>{const inc=g.players.reduce((a,p)=>a+p.paid+(Number(p.carryIn)||0),0),out=g.players.reduce((a,p)=>a+p.payout,0);return `<tr><td>${escapeHtml(g.date)}</td><td>${g.players.length}</td><td>${money(inc/100)}</td><td class="${inc===out?'positive':'negative'}">${money((out-inc)/100)}</td><td><button type="button" data-history-id="${escapeHtml(g.id)}">Otwórz</button></td></tr>`}).join('')+'</tbody></table>';}
-el('gameDate').addEventListener('change',()=>{if(data.savedGameId){toast('Zapisana gra jest już w historii. Wybierz Nowa rozgrywka.');el('gameDate').value=data.gameDate;return;}data.gameDate=el('gameDate').value||today();save();});
-el('finish').addEventListener('click',()=>{
- if(data.waitingForNewGame)return;
+el('gameDate').addEventListener('change',()=>{
+ if(writing||data.savedGameId||data.waitingForNewGame)return;
+ const input=el('gameDate');
+ if(!validDate(input.value)){
+  toast('Podaj poprawną datę rozgrywki.');input.value=data.gameDate;return;
+ }
+ if(input.value!==data.gameDate)saveDraft({...data,gameDate:input.value});
+});
+el('finish').addEventListener('click',async()=>{
+ if(writing||data.waitingForNewGame)return;
  if(data.savedGameId){toast('Ta rozgrywka jest już w historii');return;}
- updateFields();
  const inp=poolC(),out=data.players.reduce((sum,p)=>sum+stakeC(p),0);
  if(inp!==out){alert('Nie można zapisać: suma wypłat nie zgadza się z wpłatami do wspólnej puli. Różnica: '+money((out-inp)/100));return;}
  if(!inp){alert('Najpierw wprowadź wpłaty lub przenieś pulę i podlicz żetony graczy.');return;}
  const date=el('gameDate').value||today();
- if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){alert('Podaj poprawną datę rozgrywki.');return;}
+ if(!validDate(date)){alert('Podaj poprawną datę rozgrywki.');return;}
  const entry={
   id:String(Date.now())+'-'+Math.random().toString(36).slice(2,8),
   date,
@@ -600,12 +726,12 @@ el('finish').addEventListener('click',()=>{
    net:netC(p)
   }))
  };
- try{writeGame({...data,pendingGameId:entry.id});}
- catch(e){alert(e.message);return;}
- history.push(entry);
- if(!saveHistory()){history.pop();save();return;}
- data={...data,savedGameId:entry.id};
- data.players.forEach(p=>addRosterName(p.name));saveRoster();
+ const names=new Map(roster.map(name=>[nameKey(name),name]));
+ for(const p of data.players){
+  if(!names.has(nameKey(p.name)))names.set(nameKey(p.name),normalizeName(p.name));
+ }
+ const nextRoster=names.size===roster.length?roster:[...names.values()];
+ if(!await commitGame({...data,savedGameId:entry.id},[...history,entry],nextRoster))return;
  render();toast('Gra zapisana w historii. Wykonaj kopię bezpieczeństwa JSON.');
 });
 // Eksport całej historii gier jako CSV; nie zmienia danych lokalnych.
@@ -637,10 +763,10 @@ el('exportHistoryCsv').addEventListener('click',()=>{
  toast('Pobrano pełną historię rozgrywek CSV');
 });
 
-// Nawigacja zachowuje istniejące dane i historię (bez zmiany kluczy localStorage).
+// Nawigacja między widokami.
 const VIEWS=['game','history','stats','backup'];
 let lastMainView='game';
-function refreshStageSummary(){el('view-game').dispatchEvent(new Event('gamechange'));}
+
 function switchView(view){
  if(!VIEWS.includes(view))view='game';
  if(view!=='backup')lastMainView=view;
@@ -651,25 +777,25 @@ function switchView(view){
 document.querySelectorAll('.main-tab').forEach(x=>x.addEventListener('click',()=>switchView(x.dataset.view)));
 document.getElementById('openBackupArea').addEventListener('click',()=>switchView('backup'));
 document.getElementById('closeBackupArea').addEventListener('click',()=>switchView(lastMainView));
-function setReady(){
+async function setReady(){
  const latest=history.at(-1),balances=balancesAfterDiscard();
  const names=latest?latest.players.map(p=>p.name):data.players.map(p=>p.name);
  const next={...setupGame(names.slice(0,12),balances),waitingForNewGame:true};
- if(!commitGame(next))return;
+ if(!await commitGame(next))return;
  render();switchView('game');el('stageStart').click();
  toast('Stan oczekiwania. Środki dostępne w kasie: '+money(totalBalance(balances)/100)+'.');
 }
-el('cancelCurrentGame').addEventListener('click',()=>{
+el('cancelCurrentGame').addEventListener('click',async()=>{
  if(data.waitingForNewGame)return;
  if(data.savedGameId){alert('Ta rozgrywka została już zapisana. Nie można jej anulować.');return;}
  const message=hasDraftEntries()?discardDraftMessage('Anulować rozgrywkę?'):'Anulować rozgrywkę?';
  const answer=prompt(message+' Przeniesione salda wrócą do kasy.\n\nAby potwierdzić, wpisz ANULUJ:');
- if(answer==='ANULUJ')setReady();
+ if(answer==='ANULUJ')await setReady();
 });
-el('restoreReady').addEventListener('click',()=>{
+el('restoreReady').addEventListener('click',async()=>{
  const message=hasDraftEntries()?discardDraftMessage('Przejść do stanu oczekiwania?'):'Przejść do stanu oczekiwania?';
  const answer=prompt(message+' Przeniesione salda trafią do kasy.\n\nAby potwierdzić, wpisz GOTOWE:');
- if(answer==='GOTOWE')setReady();
+ if(answer==='GOTOWE')await setReady();
 });
 el('historyList').addEventListener('click',e=>{
  const b=e.target.closest('[data-history-id]');if(!b)return;
@@ -684,13 +810,15 @@ el('historyList').addEventListener('click',e=>{
 // Kompletny eksport/import danych. Nie uzależniamy kopii od internetu ani serwera GitHub.
 const BACKUP_FORMAT='poker-licznik-backup';
 const BACKUP_SCHEMA=2;
+const BACKUP_SIZE_LIMIT=30*1024*1024;
 function backupMessage(message,warning=false){const e=el('backupFeedback');e.textContent=message;e.classList.toggle('warn',warning);e.style.display='block';}
 function downloadBackup(blob,filename){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
 function createBackup(){
  // Zachowujemy także wszystkie inne pola aktualnego obiektu data, w tym ustawienia.
- const payload={format:BACKUP_FORMAT,schema:BACKUP_SCHEMA,appVersion:'4.7.3',exportedAt:new Date().toISOString(),data:JSON.parse(JSON.stringify(data)),history:JSON.parse(JSON.stringify(history)),roster:roster.slice()};
+ const payload={format:BACKUP_FORMAT,schema:BACKUP_SCHEMA,appVersion:'4.7.4',exportedAt:new Date().toISOString(),data:JSON.parse(JSON.stringify(data)),history:JSON.parse(JSON.stringify(history)),roster:roster.slice()};
  const json=JSON.stringify(payload,null,2);
  const file=new Blob([json],{type:'application/json;charset=utf-8'});
+ if(file.size>BACKUP_SIZE_LIMIT)throw Error('Kopia przekracza obsługiwany rozmiar 30 MB.');
  const filename='Poker_Kopia_'+today()+'_'+new Date().toTimeString().slice(0,8).replace(/:/g,'-')+'.json';
  return {file,filename};
 }
@@ -706,64 +834,139 @@ el('backupExport').addEventListener('click',async()=>{
   backupMessage('Pobrano plik '+filename+'. Zachowaj go w bezpiecznym miejscu.');
  }catch(e){backupMessage('Nie udało się utworzyć kopii: '+(e.message||'błąd'),true);}
 });
-function validMoney(v){return typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=100000000;}
-function validGamePlayer(p){return p&&typeof p==='object'&&!Array.isArray(p)&&typeof p.name==='string'&&p.name.length>0&&p.name.length<=120&&['buyin','rebuy','paid','payout'].every(k=>validMoney(p[k]))&&typeof p.net==='number'&&Number.isFinite(p.net)&&Math.abs(p.net)<=100000000&&Array.isArray(p.chips)&&(p.carryIn===undefined||validMoney(p.carryIn))&&p.chips.length===5&&p.chips.every(q=>Number.isSafeInteger(q)&&q>=0&&q<=1000000);}
-function validateBackup(doc){
- if(!doc||typeof doc!=='object'||Array.isArray(doc)||doc.format!==BACKUP_FORMAT||![1,BACKUP_SCHEMA].includes(doc.schema))throw Error('Nieobsługiwany format kopii. Wybierz plik JSON utworzony przez Poker Licznik.');
- const d=doc.data,h=doc.history,r=doc.roster;
- if(!d||typeof d!=='object'||Array.isArray(d)||!Array.isArray(d.players)||!d.players.length||d.players.length>12)throw Error('Niepoprawna bieżąca rozgrywka.');
- if(!Array.isArray(d.denoms)||d.denoms.length!==5||d.denoms.some((n,i)=>Math.abs(n-DENOMS[i])>0.000001))throw Error('Nieprawidłowe nominały żetonów.');
- if(!/^\d{4}-\d{2}-\d{2}$/.test(d.gameDate)||!Number.isSafeInteger(d.nextId)||!Number.isSafeInteger(d.selected))throw Error('Niepoprawne dane rozgrywki.');
- const playerIds=new Set();
- for(const p of d.players){
-  if(!p||!Number.isSafeInteger(p.id)||p.id<1||playerIds.has(p.id)||typeof p.name!=='string'||!p.name.trim()||p.name.length>120||!validMoney(p.buyin)||!validMoney(p.rebuy)||(p.carryIn!==undefined&&(!Number.isSafeInteger(p.carryIn)||p.carryIn<0||p.carryIn>100000000))||!p.chips||typeof p.chips!=='object'||Array.isArray(p.chips))throw Error('Niepoprawny uczestnik bieżącej gry.');
-  playerIds.add(p.id);
-  for(const [k,v] of Object.entries(p.chips))if(!DENOMS.some(n=>String(n)===k)||!Number.isSafeInteger(v)||v<0||v>1000000)throw Error('Niepoprawne ilości żetonów.');
- }
- if(d.withdrawals!==undefined){
-  if(!Array.isArray(d.withdrawals)||d.withdrawals.length>100000)throw Error('Niepoprawna lista wypłat z kasy.');
-  const paymentIds=new Set();
-  for(const w of d.withdrawals){
-   if(!w||typeof w.id!=='string'||!w.id||paymentIds.has(w.id)||typeof w.name!=='string'||!w.name.trim()||w.name.length>120||typeof w.gameId!=='string'||typeof w.at!=='string'||!Number.isSafeInteger(w.amount)||w.amount<=0||w.amount>100000000||!Number.isSafeInteger(w.remaining)||w.remaining<0||w.remaining>100000000||!['game','reserve'].includes(w.source))throw Error('Uszkodzone dane wypłaty z kasy.');
-   paymentIds.add(w.id);
-  }
- }
- if(d.bankBalances!==undefined){if(!d.bankBalances||typeof d.bankBalances!=='object'||Array.isArray(d.bankBalances))throw Error('Niepoprawna kasa graczy.');for(const [name,amount] of Object.entries(d.bankBalances))if(!name.trim()||name.length>120||!Number.isSafeInteger(amount)||amount<0||amount>100000000)throw Error('Niepoprawne saldo gracza.');}
- if(!playerIds.has(d.selected))throw Error('Brak zaznaczonego gracza.');
- if(d.savedGameId!==null&&d.savedGameId!==undefined&&typeof d.savedGameId!=='string')throw Error('Niepoprawny identyfikator zapisanej gry.');
- if(d.bankedGameId!==undefined&&(typeof d.bankedGameId!=='string'||!d.bankedGameId||d.bankedGameId!==d.savedGameId))throw Error('Niepoprawny identyfikator rozliczonej kasy.');
- if(!Array.isArray(h)||h.length>100000||!Array.isArray(r)||r.length>10000)throw Error('Niepoprawna historia lub baza.');
- const ids=new Set();
- for(const g of h){
-  if(!g||typeof g.id!=='string'||!g.id||g.id.length>150||ids.has(g.id)||typeof g.date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(g.date)||!Array.isArray(g.players)||!g.players.length||g.players.length>12||!g.players.every(validGamePlayer))throw Error('Historia zawiera uszkodzoną rozgrywkę.');
-  ids.add(g.id);
- }
- const seen=new Set();
- for(const n of r){if(typeof n!=='string'||!n.trim()||n.length>120||seen.has(nameKey(n)))throw Error('Baza graczy jest niepoprawna lub zawiera duplikaty.');seen.add(nameKey(n));}
- return {data:d,history:h,roster:r,games:h.length,players:r.length,date:doc.exportedAt};
+function validDate(value){
+ if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value)||value.startsWith('0000'))return false;
+ const date=new Date(value+'T00:00:00Z');
+ return Number.isFinite(date.getTime())&&date.toISOString().slice(0,10)===value;
 }
-el('backupImport').addEventListener('click',()=>el('backupFile').click());
+function validPayment(value){
+ return typeof value==='number'&&Number.isFinite(value)&&value>=0&&value<=PAYMENT_LIMIT&&Number(value.toFixed(2))===value;
+}
+const validCents=value=>Number.isSafeInteger(value)&&value>=0;
+const validQuantity=value=>Number.isSafeInteger(value)&&value>=0&&value<=CHIP_LIMIT;
+const record=value=>value&&typeof value==='object'&&!Array.isArray(value);
+// Wcześniejsze wersje pozwalały zapisać dłuższe nazwy przez okno zmiany nazwy.
+const storedName=value=>typeof value==='string'&&!!normalizeName(value);
+
+function validateHistory(games){
+ const byId=new Map();
+ if(!Array.isArray(games)||games.length>100000)throw Error('Niepoprawna historia rozgrywek.');
+ for(const g of games){
+  if(!record(g)||typeof g.id!=='string'||!g.id||g.id.length>150||byId.has(g.id)||!validDate(g.date)||
+     !Array.isArray(g.players)||g.players.length<1||g.players.length>12)
+   throw Error('Historia zawiera uszkodzoną lub powieloną rozgrywkę.');
+  if(g.carriedFrom!=null&&!byId.has(g.carriedFrom))
+   throw Error('Brakuje wcześniejszej gry źródłowej dla rozgrywki z '+g.date+'.');
+  if(g.reservedTotal!==undefined&&!validCents(g.reservedTotal))
+   throw Error('Niepoprawna rezerwa w grze z '+g.date+'.');
+
+  let pool=0, payouts=0;
+  for(const p of g.players){
+   if(!record(p)||!storedName(p.name)||!['buyin','rebuy','paid','payout'].every(key=>validCents(p[key]))||
+      (p.carryIn!==undefined&&!validCents(p.carryIn))||
+      !Array.isArray(p.chips)||p.chips.length!==DENOMS.length||!p.chips.every(validQuantity))
+    throw Error('Niepoprawne dane gracza w historii z '+g.date+'.');
+   const stake=p.chips.reduce((sum,count,index)=>sum+count*cents(DENOMS[index]),0);
+   const invested=p.paid+(p.carryIn||0);
+   if(!validCents(invested)||p.paid!==p.buyin+p.rebuy||p.payout!==stake||p.net!==p.payout-invested)
+    throw Error('Kwoty lub żetony w grze z '+g.date+' są niespójne.');
+   pool+=invested;payouts+=p.payout;
+  }
+  if(!validCents(pool)||pool!==payouts)throw Error('Pula gry z '+g.date+' nie zgadza się z wypłatami.');
+  byId.set(g.id,g);
+ }
+ return byId;
+}
+
+function validateSnapshot(current,games,names){
+ const byId=validateHistory(games);
+ if(!record(current)||!Array.isArray(current.players)||current.players.length<1||current.players.length>12)
+  throw Error('Niepoprawna bieżąca rozgrywka.');
+ if(!Array.isArray(current.denoms)||current.denoms.length!==DENOMS.length||current.denoms.some((n,i)=>n!==DENOMS[i]))
+  throw Error('Nieprawidłowe nominały żetonów.');
+ if(!validDate(current.gameDate)||!Number.isSafeInteger(current.nextId))
+  throw Error('Niepoprawna data lub identyfikator bieżącej rozgrywki.');
+
+ const playerIds=new Set();
+ const players=current.players.map(p=>{
+  if(!record(p)||!Number.isSafeInteger(p.id)||p.id<1||playerIds.has(p.id)||!storedName(p.name)||
+     !validPayment(p.buyin)||!validPayment(p.rebuy)||(p.carryIn!==undefined&&!validCents(p.carryIn))||!record(p.chips))
+   throw Error('Niepoprawne dane uczestnika bieżącej gry.');
+  playerIds.add(p.id);
+  for(const [key,value] of Object.entries(p.chips)){
+   if(!DENOMS.some(n=>String(n)===key)||!validQuantity(value))throw Error('Niepoprawna ilość żetonów.');
+  }
+  return {...p,carryIn:p.carryIn||0};
+ });
+ if(!playerIds.has(current.selected)||current.nextId<=Math.max(...playerIds))
+  throw Error('Niepoprawny identyfikator gracza.');
+
+ const {pendingGameId,...data}=current;
+ if(pendingGameId!=null&&typeof pendingGameId!=='string')
+  throw Error('Niepoprawny zapis niedokończonego zapisu gry.');
+ // Wersja 4.7.3 zostawiała znacznik, jeśli aplikacja została zamknięta w trakcie zapisu.
+ if(byId.has(pendingGameId)&&data.savedGameId==null)data.savedGameId=pendingGameId;
+ if(data.savedGameId!=null&&!byId.has(data.savedGameId))
+  throw Error('Zapis bieżącej gry odwołuje się do rozgrywki, której brakuje w historii.');
+ if(data.bankedGameId!==undefined&&(!byId.has(data.bankedGameId)||data.bankedGameId!==data.savedGameId))
+  throw Error('Niepoprawne powiązanie kasy z zapisaną grą.');
+ if(data.carryFromGameId!=null&&!byId.has(data.carryFromGameId))
+  throw Error('Brakuje gry źródłowej dla przeniesionych sald.');
+ if(data.waitingForNewGame!==undefined&&typeof data.waitingForNewGame!=='boolean')
+  throw Error('Niepoprawny stan rozgrywki.');
+
+ const bankBalances=data.bankBalances===undefined?{}:data.bankBalances;
+ if(!record(bankBalances)||Object.entries(bankBalances).some(([name,amount])=>!storedName(name)||!validCents(amount)))
+  throw Error('Niepoprawne saldo w kasie.');
+ const withdrawals=data.withdrawals===undefined?[]:data.withdrawals;
+ if(!Array.isArray(withdrawals)||withdrawals.length>100000)throw Error('Niepoprawna lista wypłat z kasy.');
+ const paymentIds=new Set();
+ for(const w of withdrawals){
+  if(!record(w)||typeof w.id!=='string'||!w.id||paymentIds.has(w.id)||!storedName(w.name)||
+     typeof w.at!=='string'||!Number.isFinite(Date.parse(w.at))||!validCents(w.amount)||!w.amount||
+     !validCents(w.remaining)||!['game','reserve'].includes(w.source)||typeof w.gameId!=='string'||
+     (w.gameId?!byId.has(w.gameId):w.source==='game'))
+   throw Error('Niepoprawna wypłata z kasy lub brak jej gry w historii.');
+  paymentIds.add(w.id);
+ }
+
+ if(!Array.isArray(names)||names.length>10000||!names.every(storedName)||new Set(names.map(nameKey)).size!==names.length)
+  throw Error('Baza graczy zawiera niepoprawne lub powielone nazwy.');
+ return {data:{...data,savedGameId:data.savedGameId??null,players,bankBalances,withdrawals},history:games,roster:names.map(normalizeName)};
+}
+function validateBackup(doc){
+ if(!record(doc)||doc.format!==BACKUP_FORMAT||![1,BACKUP_SCHEMA].includes(doc.schema))
+  throw Error('Nieobsługiwany format kopii. Wybierz plik JSON utworzony przez Poker Licznik.');
+ const snapshot=validateSnapshot(doc.data,doc.history,doc.roster);
+ return {...snapshot,games:snapshot.history.length,players:snapshot.roster.length,date:doc.exportedAt};
+}
+for(const id of ['backupImport','storageRestore'])el(id).addEventListener('click',()=>el('backupFile').click());
 el('backupFile').addEventListener('change',async e=>{
- const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
- if(f.size>30*1024*1024){backupMessage('Plik ma ponad 30 MB. Nie można go bezpiecznie wczytać.',true);return;}
+ const f=e.target.files&&e.target.files[0];e.target.value='';if(!f||importing||writing)return;
+ const status=loaded?backupMessage:message=>{el('storageMessage').textContent=message;};
+ if(f.size>BACKUP_SIZE_LIMIT){status('Plik ma ponad 30 MB. Nie można go bezpiecznie wczytać.',true);return;}
+ importing=true;
  try{
   const doc=JSON.parse(await f.text());const imported=validateBackup(doc);
-  const when=imported.date&&/^\d{4}-\d{2}-\d{2}T/.test(imported.date)?new Date(imported.date).toLocaleString('pl-PL'): 'nieznana';
+  const when=typeof imported.date==='string'&&Number.isFinite(Date.parse(imported.date))?new Date(imported.date).toLocaleString('pl-PL'): 'nieznana';
   const ok=confirm('PRZYWRACANIE KOPII\n\nData kopii: '+when+'\nRozgrywki w kopii: '+imported.games+'\nGracze w bazie: '+imported.players+'\n\nZastąpi to CAŁĄ bieżącą historię, bazę graczy i aktualną rozgrywkę na tym iPadzie.\n\nCzy na pewno kontynuować?');
-  if(!ok){backupMessage('Anulowano przywracanie. Dane nie zostały zmienione.');return;}
-  const entries=[[STORE,JSON.stringify(imported.data)],[HISTORY_STORE,JSON.stringify(imported.history)],[ROSTER_STORE,JSON.stringify(imported.roster)]];
-  // W razie błędu zapisu wycofaj wszystkie zmiany.
-  const previous=entries.map(([key])=>[key,localStorage.getItem(key)]);
-  try{for(const [key,value] of entries)localStorage.setItem(key,value);}
-  catch(e){for(const [key,value] of previous){try{if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value);}catch(ignored){}}throw Error('Brak miejsca lub uprawnień do zapisu. Dotychczasowe dane przywrócono.');}
-  backupMessage('Kopia została przywrócona. Aplikacja zostanie przeładowana.');
+  if(!ok){status('Anulowano przywracanie. Dane nie zostały zmienione.');return;}
+  if(loaded){
+   if(!await commitGame(imported.data,imported.history,imported.roster,message=>status('Nie przywrócono danych: '+message,true)))return;
+  }else{
+   const {data,history,roster}=imported;
+   const recovery=await openPokerStore(()=>({data,history,roster}),{restore:true});
+   recovery.close();
+  }
+  status('Kopia została przywrócona. Aplikacja zostanie przeładowana.');
   location.reload();
- }catch(err){backupMessage('Nie przywrócono danych: '+(err.message||'Nieprawidłowy plik'),true);}
+ }catch(err){status('Nie przywrócono danych: '+(err.message||'Nieprawidłowy plik'),true);}
+ finally{importing=false;}
 });
 
 
 // Jednorazowe przygotowanie do prawdziwych gier: zachowaj bazę, wyczyść testowe gry i resetuj bieżący stan.
-el('clearTestHistory').addEventListener('click',()=>{
+el('clearTestHistory').addEventListener('click',async()=>{
  const count=history.length;
  if(!count){el('resetHistoryResult').textContent='Historia jest już pusta. Baza graczy została zachowana.';return;}
  const accepted=confirm('USUWANIE HISTORII TESTOWEJ\n\nZostanie trwale usuniętych rozgrywek: '+count+'\nStatystyki i wykresy zostaną wyzerowane.\nBaza graczy NIE zostanie usunięta.\nBieżąca rozgrywka, salda w kasie i historia wypłat zostaną usunięte.\n\nCzy masz już zapisaną kopię bezpieczeństwa JSON i chcesz kontynuować?');
@@ -772,18 +975,8 @@ el('clearTestHistory').addEventListener('click',()=>{
  if(answer!=='USUN'){el('resetHistoryResult').textContent='Anulowano. Historia i statystyki pozostają bez zmian.';return;}
  const {bankedGameId,...current}=data;
  const fresh={...current,waitingForNewGame:false,withdrawals:[],bankBalances:{},carryFromGameId:null,gameDate:today(),savedGameId:null,players:data.players.map(p=>({...p,buyin:0,rebuy:0,carryIn:0,chips:{}}))};
- const entries=[[HISTORY_STORE,'[]'],[STORE,JSON.stringify(fresh)]];
- let previous;
- try{
-   previous=entries.map(([key])=>[key,localStorage.getItem(key)]);
-   if(localStorage.getItem(STORE)!==storedGame){alert('Dane zmieniły się w innym oknie. Otwórz ponownie aplikację.');return;}
-   for(const [key,value] of entries)localStorage.setItem(key,value);
-   storedGame=entries[1][1];
- }catch(err){
-   if(previous)for(const [key,value] of previous)try{if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value);}catch(_){}
-   alert('Nie udało się wyczyścić historii. Dane powinny pozostać bez zmian.');return;
- }
- history=[];data=fresh;el('stageStart').click();
+ if(!await commitGame(fresh,[]))return;
+ el('stageStart').click();
  el('historyDetail').innerHTML='';el('playerProfile').innerHTML='';el('playerProfile').classList.add('hide');
  render();
  el('resetHistoryResult').textContent='Usunięto '+count+' gier testowych. Statystyki są wyzerowane. Baza graczy została zachowana.';
@@ -824,7 +1017,7 @@ el('cashAll').addEventListener('click',()=>{
  const p=availableCash().find(r=>encodeURIComponent(r.name)===el('cashPlayer').value);
  if(p)el('cashAmount').value=(p.amount/100).toFixed(2).replace('.',',');
 });
-el('cashPay').addEventListener('click',()=>{
+el('cashPay').addEventListener('click',async()=>{
  const p=availableCash().find(r=>encodeURIComponent(r.name)===el('cashPlayer').value);
  if(!p){alert('Nie znaleziono salda tego gracza.');renderCashDesk();return;}
  const amount=cashAmountC(el('cashAmount').value);
@@ -838,15 +1031,11 @@ el('cashPay').addEventListener('click',()=>{
  const payment={id:'w-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),at:new Date().toISOString(),name:p.name,amount,remaining,source:'reserve',gameId};
  const next={...data,bankBalances:balanceRecord(balances),withdrawals:[...data.withdrawals,payment]};
  if(data.savedGameId)next.bankedGameId=data.savedGameId;
- if(!commitGame(next))return;
+ if(!await commitGame(next))return;
  el('cashAmount').value='';
- render();refreshStageSummary();
+ render();
  toast('Zapisano wypłatę '+money(amount/100)+' dla '+p.name);
 });
-render();})();
-</script><script>
-/* Dwa etapy bez zmiany modelu danych, historii i kluczy kopii bezpieczeństwa. */
-(()=>{'use strict';
 const root=document.getElementById('view-game');
 const phaseKey='poker-licznik-phase-450';
 const $=id=>document.getElementById(id);
@@ -868,20 +1057,13 @@ $('stageStart').addEventListener('click',()=>setPhase('start'));
 $('stageEnd').addEventListener('click',()=>setPhase('end'));
 $('goToCount').addEventListener('click',()=>setPhase('end'));
 $('goToPayments').addEventListener('click',()=>setPhase('start'));
-function readPlayers(){
- try {const d=JSON.parse(localStorage.getItem('poker-chip-counter-v1')||'null');if(d&&Array.isArray(d.players))return d.players;}catch(e){}
- return [];
-}
-// Find the actual data storage key by reading the existing original code declaration.
-const gameStore='poker-chip-counter-five-colors-v2';
-function getGame(){try{return JSON.parse(localStorage.getItem(gameStore)||'null');}catch(e){return null;}}
-root.addEventListener('gamechange',summary);
-function summary(){
- const game=getGame();if(!game||!Array.isArray(game.players))return;
+function refreshStageSummary(){
+ const game=data;
+ if(!game)return;
  const format=v=>new Intl.NumberFormat('pl-PL',{style:'currency',currency:'PLN'}).format(v);
  const rows=game.players.map(p=>({name:p.name,paid:(Number(p.buyin)||0)+(Number(p.rebuy)||0),carry:(Number(p.carryIn)||0)/100}));
  const total=rows.reduce((sum,p)=>sum+Math.round((p.paid+p.carry)*100),0)/100;
- $('stageStartSummary').innerHTML=rows.map(p=>'<div class="summaryline"><span>'+escapeText(p.name)+'</span><strong>'+format(p.carry+p.paid)+(p.carry?' <small>(w tym saldo '+format(p.carry)+')</small>':'')+'</strong></div>').join('')+'<div class="summaryline"><span>Pula tej rozgrywki</span><strong>'+format(total)+'</strong></div>'+(getGame().bankBalances&&Object.values(getGame().bankBalances).length?'<div class="summaryline"><span>Salda w kasie (poza grą)</span><strong>'+format(Object.values(getGame().bankBalances).reduce((s,v)=>s+v,0)/100)+'</strong></div>':'');
+ $('stageStartSummary').innerHTML=rows.map(p=>'<div class="summaryline"><span>'+escapeText(p.name)+'</span><strong>'+format(p.carry+p.paid)+(p.carry?' <small>(w tym saldo '+format(p.carry)+')</small>':'')+'</strong></div>').join('')+'<div class="summaryline"><span>Pula tej rozgrywki</span><strong>'+format(total)+'</strong></div>'+(game.bankBalances&&Object.values(game.bankBalances).length?'<div class="summaryline"><span>Salda w kasie (poza grą)</span><strong>'+format(Object.values(game.bankBalances).reduce((s,v)=>s+v,0)/100)+'</strong></div>':'');
 }
 function escapeText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function setPhase(phase){
@@ -893,22 +1075,41 @@ function setPhase(phase){
  $('stageHelp').textContent=end?'Policz żetony każdego gracza i sprawdź, czy suma wypłat jest równa wspólnej puli. W razie potrzeby wróć do wpłat, aby poprawić dokupienia.':'Wybierz uczestników, wpisz wpisowe oraz dokupienia. Po zakończeniu gry przejdź do podliczenia żetonów.';
  $('mainPhaseHeading').textContent=end?'Żetony graczy po zakończeniu gry':'Wpłaty do wspólnej puli';
  try{localStorage.setItem(phaseKey,end?'end':'start');}catch(e){}
- summary();
+ refreshStageSummary();
 }
-$('finish').addEventListener('click',()=>setTimeout(summary,0));
-// Podsumowanie aktualizuje się również po zmianie wpisowego, nazwy lub uczestnika.
-['buyin','rebuy','name'].forEach(id=>$(id).addEventListener('change',()=>setTimeout(summary,0)));
-$('playerTabs').addEventListener('click',()=>setTimeout(summary,0));
-$('openQuickSelect').addEventListener('click',()=>setTimeout(summary,0));
-const saved=getGame();let phase='start';
-try{phase=localStorage.getItem(phaseKey)==='end'?'end':'start';}catch(e){}
-if(saved&&saved.savedGameId&&!saved.waitingForNewGame)phase='end';
-setPhase(phase);
+el('storageRetry').addEventListener('click',()=>{
+ if(!loaded||reloadRequired){
+  if(!loaded||saved.data===data||confirm('Wczytać dane zapisane w drugim oknie i odrzucić tutejsze niezapisane zmiany?'))location.reload();
+  return;
+ }
+ if(!writing)queueSave({data,history,roster}).catch(showStorageError);
+});
+document.addEventListener('poker:before-update',e=>{
+ if(loaded){
+  e.detail.saved=writing?Promise.reject(Error('Trwa zapis danych.')):queueSave({data,history,roster});
+ }
+});
+async function startApp(){
+ el('jsRequired').style.display='none';
+ setInputLocked(true);
+ try{
+  store=await openPokerStore(readLegacy);
+  const {snapshot}=store;
+  ({data,history,roster,revision}=snapshot);
+  saved={data,history,roster};
+  let phase='start';
+  try{phase=localStorage.getItem(phaseKey)==='end'?'end':'start';}catch(error){}
+  if(data.savedGameId&&!data.waitingForNewGame)phase='end';
+  render();setPhase(phase);loaded=true;setInputLocked(false);
+  el('storageFeedback').hidden=true;
+ }catch(error){showStorageError(error);}
+}
+startApp();
 })();
 </script><script>
 /* Niezależny aktualizator PWA: nie modyfikuje kluczy ani zawartości localStorage. */
 (()=>{'use strict';
-const CURRENT_VERSION='4.7.3';
+const CURRENT_VERSION='4.7.4';
 const label=document.getElementById('updateStatus');
 const banner=document.getElementById('updateBanner');
 const heading=document.getElementById('updateHeading');
@@ -975,8 +1176,10 @@ async function applyUpdate(){
  status('Pobieranie nowej wersji '+version+'…');
  if(document.activeElement && typeof document.activeElement.blur==='function')document.activeElement.blur();
  // iPadOS: przejście do adresu z wersją omija stary dokument w cache.
- // Nie modyfikujemy localStorage, historii ani listy graczy.
  try{
+  const update={};
+  document.dispatchEvent(new CustomEvent('poker:before-update',{detail:update}));
+  await update.saved;
   const target=new URL('./',location.href);
   target.searchParams.set('v',version);
   target.searchParams.set('reload',Date.now().toString());
