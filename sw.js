@@ -1,40 +1,65 @@
-/* Poker Licznik 4.7.4 — kontrolowana aktualizacja i pamięć offline. */
-const CACHE='poker-licznik-v25-zapis-474';
-const PREFIX='poker-licznik-';
-const ASSETS=['./','./index.html','./storage.js','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
+/* Poker Licznik — pamięć offline. */
+const VERSION='4.7.5';
+const SCOPE=new URL(self.registration.scope);
+const APP=new URL('index.html',SCOPE);
+const VERSION_FILE=new URL('version.json',SCOPE);
+const CACHE_PREFIX='poker-licznik:'+SCOPE.href+':';
+const CACHE=CACHE_PREFIX+VERSION;
+const ASSETS=[APP.href,...['storage.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'].map(path=>new URL(path,SCOPE).href)];
+const NAVIGATION_TIMEOUT=4500;
+
 self.addEventListener('install',event=>{
- event.waitUntil(caches.open(CACHE).then(async cache=>{
-  for(const item of ASSETS){const res=await fetch(new Request(item,{cache:'reload'}));if(!res.ok)throw new Error('Brak zasobu: '+item);await cache.put(item,res);}
-  // Nowego workera aktywujemy dopiero po zgodzie użytkownika (chyba że to pierwsza instalacja).
- }));
+ // Zachowaj kompletny zestaw zasobów tej wersji.
+ event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'})))));
 });
-self.addEventListener('message',event=>{if(event.data && event.data.type==='SKIP_WAITING')self.skipWaiting();});
+self.addEventListener('message',event=>{
+ if(event.data?.type==='GET_VERSION')event.ports[0]?.postMessage({version:VERSION});
+ if(event.data?.type==='SKIP_WAITING')event.waitUntil(self.skipWaiting());
+});
 self.addEventListener('activate',event=>{
  event.waitUntil((async()=>{
   const names=await caches.keys();
-  await Promise.all(names.filter(name=>name.startsWith(PREFIX)&&name!==CACHE).map(name=>caches.delete(name)));
+  await Promise.all(names.filter(name=>name.startsWith(CACHE_PREFIX)&&name!==CACHE).map(name=>caches.delete(name)));
   await self.clients.claim();
  })());
 });
+
+async function cachedResponse(request){
+ try{
+  const cache=await caches.open(CACHE);
+  return await cache.match(request);
+ }catch(error){
+  return undefined;
+ }
+}
+
+async function navigate(request){
+ // Dokument offline pochodzi z instalacji workera, niezależnie od późniejszych odpowiedzi hostingu.
+ const cached=await cachedResponse(APP.href);
+ const controller=new AbortController();
+ const timer=cached?setTimeout(()=>controller.abort(),NAVIGATION_TIMEOUT):null;
+ try{
+  const response=await fetch(request,{cache:'no-store',signal:controller.signal});
+  if(cached&&(response.status>=500||response.status===408||response.status===429))return cached;
+  return response;
+ }catch(error){
+  return cached||Response.error();
+ }finally{
+  if(timer!==null)clearTimeout(timer);
+ }
+}
+
 self.addEventListener('fetch',event=>{
  const request=event.request;
  const url=new URL(request.url);
- if(request.method!=='GET'||url.origin!==self.location.origin)return;
- // Numer wersji ZAWSZE pochodzi z sieci, nie ze starej pamięci cache.
- if(url.pathname.endsWith('/version.json')){event.respondWith(fetch(request,{cache:'no-store'}));return;}
- if(request.mode==='navigate'){
-  event.respondWith((async()=>{
-   try{
-    const res=await fetch(request,{cache:'no-store'});
-    if(res.ok){const cache=await caches.open(CACHE);await cache.put('./index.html',res.clone());}
-    return res;
-   }catch(e){return (await caches.match('./index.html'))||Response.error();}
-  })());
+ if(request.method!=='GET'||url.origin!==SCOPE.origin)return;
+ if(url.pathname===VERSION_FILE.pathname){
+  event.respondWith(fetch(request,{cache:'no-store'}));
   return;
  }
- event.respondWith((async()=>{
-  const cached=await caches.match(request);
-  if(cached)return cached;
-  return fetch(request);
- })());
+ if(request.mode==='navigate'&&(url.pathname===SCOPE.pathname||url.pathname===APP.pathname)){
+  event.respondWith(navigate(request));
+  return;
+ }
+ if(ASSETS.includes(url.href))event.respondWith(cachedResponse(request).then(response=>response||fetch(request)));
 });

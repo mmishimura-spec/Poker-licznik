@@ -156,7 +156,7 @@
 <div id="storageFeedback" role="status"><span id="storageMessage">Otwieranie danych na urządzeniu…</span><button id="storageRetry" type="button" hidden>Spróbuj ponownie</button> <button id="storageRestore" type="button" hidden>Wybierz kopię JSON</button></div>
 <input type="file" id="backupFile" accept=".json,application/json" hidden aria-label="Wybierz plik kopii JSON"/>
 <main class="shell" inert>
-<header><div class="brand"><div aria-hidden="true" class="logo">♠</div><div><div class="eyebrow">Poker • offline</div><h1>Licznik żetonów</h1><p class="sub">Na iPadzie • 5 nominałów • historia i statystyki offline</p></div></div></header><div class="version-tools"><span id="updateStatus" role="status">Wersja 4.7.4 · Sprawdzanie aktualizacji po połączeniu z internetem</span><div class="version-buttons"><button type="button" id="openBackupArea" class="btn backup-entry">⚙ Ustawienia i kopie</button><button type="button" id="checkUpdates">Sprawdź aktualizacje</button></div></div>
+<header><div class="brand"><div aria-hidden="true" class="logo">♠</div><div><div class="eyebrow">Poker • offline</div><h1>Licznik żetonów</h1><p class="sub">Na iPadzie • 5 nominałów • historia i statystyki offline</p></div></div></header><div class="version-tools"><span id="updateStatus" role="status">Wersja 4.7.5 · Sprawdzanie aktualizacji po połączeniu z internetem</span><div class="version-buttons"><button type="button" id="openBackupArea" class="btn backup-entry">⚙ Ustawienia i kopie</button><button type="button" id="checkUpdates">Sprawdź aktualizacje</button></div></div>
 <div id="updateBanner" role="status" aria-live="polite"><div><strong id="updateHeading">Dostępna jest aktualizacja</strong><p id="updateDescription">Zapisane gry i statystyki pozostaną bez zmian.</p></div><button type="button" id="installUpdate">Zaktualizuj teraz</button></div>
 <nav aria-label="Widoki aplikacji" class="main-tabs" role="tablist"><button aria-controls="view-game" aria-selected="true" class="main-tab active" data-view="game" role="tab" type="button">♠ Rozgrywka</button><button aria-controls="view-history" aria-selected="false" class="main-tab" data-view="history" role="tab" type="button">◷ Historia</button><button aria-controls="view-stats" aria-selected="false" class="main-tab" data-view="stats" role="tab" type="button">▥ Statystyki</button></nav>
 <div aria-label="Rozgrywka" class="view-container active" id="view-game" role="tabpanel"><section class="roster-bar"><div><b>👥 Stała baza graczy</b><div class="hint">Wybierz zapisane osoby do rozgrywki. Baza pozostaje na tym iPadzie.</div></div><div class="quick-top-actions"><button type="button" class="btn primary" id="openQuickSelect">✓ Szybki wybór graczy</button><button type="button" class="btn" id="openRoster">Zarządzaj bazą</button></div></section><section class="cash-panel" id="cashDeskPanel" aria-labelledby="cashDeskTitle" hidden>
@@ -170,7 +170,7 @@
  <p id="stageHelp" class="hint">Wybierz uczestników, wprowadź wpisowe oraz ewentualne dokupienia. Nie licz jeszcze żetonów końcowych.</p>
  <div class="stage-start-summary" id="stageStartSummary" aria-live="polite"></div>
  <div class="actions stage-navigation"><button class="btn primary" type="button" id="goToCount">Przejdź do podliczenia →</button><button class="btn" id="goToPayments" type="button">← Wróć do wpłat</button><button class="btn primary" id="finish">✓ Zakończ i zapisz grę</button><button class="btn" id="reset">Nowa rozgrywka (od zera)</button><button class="btn" id="rolloverGame" type="button">↪ Nowa gra z saldami z kasy</button></div>
-</section><div class="carry-banner hide" id="carryBanner" role="status"><strong>↪ Salda początkowe graczy</strong><div id="carryDescription"></div><div class="hint">Saldo początkowe i nowe wpłaty tworzą aktywną pulę. Wynik gracza to wartość jego żetonów na koniec gry pomniejszona o saldo początkowe i nowe wpłaty.</div></div><div class="notice hide" id="bankBalanceInfo" role="status"></div><div class="layout"><div><section class="panel"><div class="top"><div><div class="eyebrow">01 / Gracze</div><h2 id="mainPhaseHeading">Wpłaty do wspólnej puli</h2></div><button class="btn primary" id="addPlayer" type="button">+ Gracz</button></div><div class="fields" style="margin-bottom:15px"><div class="field"><label for="gameDate">Data rozgrywki</label><input id="gameDate" required="" type="date"/></div><div class="field full" style="display:flex;align-items:end"><span class="tag" id="currentSaved">Rozgrywka niezapisana</span></div></div><div class="playerbar" id="playerTabs"></div><div class="fields"><div class="field name"><label for="name">Imię gracza</label><input autocomplete="off" id="name" maxlength="40"/></div><div class="field"><label for="buyin">Wpisowe (zł)</label><input id="buyin" inputmode="decimal" min="0" max="100000000" step="0.01" type="number"/></div><div class="field"><label for="rebuy">Dokupienia (zł)</label><input id="rebuy" inputmode="decimal" min="0" max="100000000" step="0.01" type="number"/></div></div><div class="top"><h2>Ilości żetonów na koniec gry</h2><button class="btn" id="clearChips">Wyzeruj żetony</button></div><p class="hint" style="margin:0 0 14px">Wpisz <b>ile sztuk</b> żetonów danego nominału ma gracz. Aplikacja liczy: <b>ilość × nominał</b>, a następnie sumuje wszystkie nominały.</p><div class="chiplist" id="chipList"></div><div class="summaryline"><span>Łączna liczba żetonów</span><strong id="playerChipCount">0 szt.</strong></div><div class="summaryline"><span>Wartość żetonów gracza (saldo na koniec)</span><strong id="playerStack">0,00 zł</strong></div><div class="summaryline"><span>Wynik gracza (wypłata − saldo startowe − nowe wpłaty)</span><strong id="playerNet">0,00 zł</strong></div><button class="btn danger" id="removePlayer" style="margin-top:14px">Usuń gracza</button></section><section class="panel"><div class="top"><div><div class="eyebrow">02 / Żetony</div><h2>Stałe nominały</h2></div></div><div class="muted" style="font-size:13px">Pięć kolorów: czerwony 5 gr, niebieski 10 gr, zielony 20 gr, czarny 50 gr i pomarańczowy 100 gr (1 zł). Wszystkie wartości są przeliczane na złote.</div><div class="nominal-edit" id="nominalBadges"></div></section></div><aside><section class="panel"><div class="eyebrow">03 / Podsumowanie</div><h2>Bilans rozgrywki</h2><div class="totals" style="margin-top:15px"><div class="stat"><div class="lab">Aktywna pula (start + wpłaty)</div><div class="value" id="totalIn">0 zł</div></div><div class="stat"><div class="lab">Wartość żetonów aktywnych</div><div class="value" id="totalOut">0 zł</div></div><div class="stat"><div class="lab">Różnica</div><div class="value" id="totalDiff">0 zł</div></div></div><div class="notice" id="integrity"></div><div class="hint">Przy przeniesieniu puli salda poprzedniej gry zostają w puli i nie są ponownie traktowane jako wpłaty. Każdy wpłaca pieniądze do jednej wspólnej puli. Po zapisaniu gry wartość żetonów zasila salda graczy. Środki można wypłacić w kasie lub przenieść do kolejnej gry.</div></section><section class="panel"><div class="sectionhead"><div><div class="eyebrow">04 / Wyniki</div><h2>Wyniki graczy</h2></div><span class="tag" id="playerCount"></span></div><div class="tablewrap"><table><thead><tr><th>Gracz</th><th>Saldo startowe</th><th>Nowe wpłaty</th><th>Wypłata z puli</th><th>Zysk / strata</th></tr></thead><tbody id="results"></tbody></table></div></section><section class="panel"><div class="eyebrow">05 / Rozliczenie</div><h2>Salda aktywnych graczy</h2><div id="settlements"></div><div class="hint">Kwoty do wypłaty wyznacza wartość żetonów każdego gracza. Nie ma przelewów między graczami. Po zapisaniu gry wypłatę gotówki potwierdź w sekcji „Kasa graczy”.</div></section></aside></div></div><div aria-label="Historia" class="view-container" id="view-history" role="tabpanel"><section class="panel"><div class="eyebrow">02 / Historia</div><h2>Historia rozgrywek</h2><p class="hint">Każdą zakończoną grę zapisz raz przyciskiem „Zakończ i zapisz grę”. Nowa gra nie usuwa historii. Wszystkie zapisane rozgrywki możesz przeglądać bezpośrednio w aplikacji.</p><div class="actions" style="margin:12px 0 18px"><button class="btn primary" id="exportHistoryCsv" type="button">⬇ Pobierz historię CSV</button></div><div class="tablewrap" id="historyList"></div><div class="hint" id="historyCount"></div><p class="hint">Przy grze z przeniesioną pulą wyniki są liczone względem indywidualnych sald początkowych i nowych wpłat — bez podwójnego liczenia tej samej gotówki.</p><div class="reset-history-panel" aria-labelledby="resetHistoryHeading"><div><h3 id="resetHistoryHeading">Przygotowanie do pierwszej rozgrywki</h3><p>Usuń zapisane gry testowe i wyzeruj statystyki. Baza graczy i ich nazwy zostaną zachowane. Wcześniej utwórz kopię JSON w „Ustawieniach i kopiach” (przycisk u góry).</p><p id="resetHistoryResult" role="status" aria-live="polite"></p></div><button class="btn danger" id="clearTestHistory" type="button">Usuń historię testową</button></div><div aria-live="polite" class="history-detail" id="historyDetail"></div></section></div><div aria-label="Statystyki" class="view-container" id="view-stats" role="tabpanel"><section class="panel" id="statsPanel"><div class="eyebrow">03 / Statystyki</div><h2>Ranking i statystyki graczy</h2><p class="hint">Statystyki ze <b>wszystkich zapisanych</b> rozgrywek. Ranking według łącznego zysku netto. Aktualizuje się automatycznie po zapisaniu gry.</p><div class="stats-overview" id="statsOverview"></div><div class="tablewrap" id="statsTable"></div><div aria-live="polite" id="playerProfile" class="profile-panel hide"></div><div class="stats-tip">Wygrana = dodatni wynik netto; remis = wynik 0 zł. Skuteczność to odsetek gier z dodatnim wynikiem. Gracze są rozpoznawani po imieniu/nazwie (bez rozróżniania wielkości liter). Używaj tej samej nazwy w kolejnych grach, aby wyniki się sumowały.</div></section></div><div aria-label="Ustawienia i kopie bezpieczeństwa" class="view-container" id="view-backup" role="region">
+</section><div class="carry-banner hide" id="carryBanner" role="status"><strong>↪ Salda początkowe graczy</strong><div id="carryDescription"></div><div class="hint">Saldo początkowe i nowe wpłaty tworzą aktywną pulę. Wynik gracza to wartość jego żetonów na koniec gry pomniejszona o saldo początkowe i nowe wpłaty.</div></div><div class="notice hide" id="bankBalanceInfo" role="status"></div><div class="layout"><div><section class="panel"><div class="top"><div><div class="eyebrow">01 / Gracze</div><h2 id="mainPhaseHeading">Wpłaty do wspólnej puli</h2></div><button class="btn primary" id="addPlayer" type="button">+ Gracz</button></div><div class="fields" style="margin-bottom:15px"><div class="field"><label for="gameDate">Data rozgrywki</label><input id="gameDate" required="" type="date"/></div><div class="field full" style="display:flex;align-items:end"><span class="tag" id="currentSaved">Rozgrywka niezapisana</span></div></div><div class="playerbar" id="playerTabs"></div><div class="fields"><div class="field name"><label for="name">Imię gracza</label><input autocomplete="off" id="name" maxlength="40"/></div><div class="field"><label for="buyin">Wpisowe (zł)</label><input id="buyin" inputmode="decimal" min="0" max="100000000" step="0.01" type="number"/></div><div class="field"><label for="rebuy">Dokupienia (zł)</label><input id="rebuy" inputmode="decimal" min="0" max="100000000" step="0.01" type="number"/></div></div><div class="top"><h2>Ilości żetonów na koniec gry</h2><button class="btn" id="clearChips">Wyzeruj żetony</button></div><p class="hint" style="margin:0 0 14px">Wpisz <b>ile sztuk</b> żetonów danego nominału ma gracz. Aplikacja liczy: <b>ilość × nominał</b>, a następnie sumuje wszystkie nominały.</p><div class="chiplist" id="chipList"></div><div class="summaryline"><span>Łączna liczba żetonów</span><strong id="playerChipCount">0 szt.</strong></div><div class="summaryline"><span>Wartość żetonów gracza (saldo na koniec)</span><strong id="playerStack">0,00 zł</strong></div><div class="summaryline"><span>Wynik gracza (wypłata − saldo startowe − nowe wpłaty)</span><strong id="playerNet">0,00 zł</strong></div><button class="btn danger" id="removePlayer" style="margin-top:14px">Usuń gracza</button></section><section class="panel"><div class="top"><div><div class="eyebrow">02 / Żetony</div><h2>Stałe nominały</h2></div></div><div class="muted" style="font-size:13px">Pięć kolorów: czerwony 5 gr, niebieski 10 gr, zielony 20 gr, czarny 50 gr i pomarańczowy 100 gr (1 zł). Wszystkie wartości są przeliczane na złote.</div><div class="nominal-edit" id="nominalBadges"></div></section></div><aside><section class="panel"><div class="eyebrow">03 / Podsumowanie</div><h2>Bilans rozgrywki</h2><div class="totals" style="margin-top:15px"><div class="stat"><div class="lab">Aktywna pula (start + wpłaty)</div><div class="value" id="totalIn">0 zł</div></div><div class="stat"><div class="lab">Wartość żetonów aktywnych</div><div class="value" id="totalOut">0 zł</div></div><div class="stat"><div class="lab">Różnica</div><div class="value" id="totalDiff">0 zł</div></div></div><div class="notice" id="integrity"></div><div class="hint">Przy przeniesieniu puli salda poprzedniej gry zostają w puli i nie są ponownie traktowane jako wpłaty. Każdy wpłaca pieniądze do jednej wspólnej puli. Po zapisaniu gry wartość żetonów zasila salda graczy. Środki można wypłacić w kasie lub przenieść do kolejnej gry.</div></section><section class="panel"><div class="sectionhead"><div><div class="eyebrow">04 / Wyniki</div><h2>Wyniki graczy</h2></div><span class="tag" id="playerCount"></span></div><div class="tablewrap"><table><thead><tr><th>Gracz</th><th>Saldo startowe</th><th>Nowe wpłaty</th><th>Wypłata z puli</th><th>Zysk / strata</th></tr></thead><tbody id="results"></tbody></table></div></section><section class="panel"><div class="eyebrow">05 / Rozliczenie</div><h2>Salda aktywnych graczy</h2><div id="settlements"></div><div class="hint">Kwoty do wypłaty wyznacza wartość żetonów każdego gracza. Nie ma przelewów między graczami. Po zapisaniu gry wypłatę gotówki potwierdź w sekcji „Kasa graczy”.</div></section></aside></div></div><div aria-label="Historia" class="view-container" id="view-history" role="tabpanel"><section class="panel"><div class="eyebrow">02 / Historia</div><h2>Historia rozgrywek</h2><p class="hint">Każdą zakończoną grę zapisz raz przyciskiem „Zakończ i zapisz grę”. Nowa gra nie usuwa historii. Wszystkie zapisane rozgrywki możesz przeglądać bezpośrednio w aplikacji.</p><div class="actions" style="margin:12px 0 18px"><button class="btn primary" id="exportHistoryCsv" type="button">Eksportuj wyniki graczy (CSV)</button><button class="btn" id="exportGamesCsv" type="button">Eksportuj podsumowanie gier (CSV)</button></div><p class="hint">Wyniki mają po jednym wierszu na gracza w każdej grze. Do sumowania pul użyj podsumowania z jednym wierszem na grę.</p><p id="historyExportFeedback" class="hint" role="status" hidden></p><div class="tablewrap" id="historyList"></div><div class="hint" id="historyCount"></div><p class="hint">Przy grze z przeniesioną pulą wyniki są liczone względem indywidualnych sald początkowych i nowych wpłat — bez podwójnego liczenia tej samej gotówki.</p><div class="reset-history-panel" aria-labelledby="resetHistoryHeading"><div><h3 id="resetHistoryHeading">Przygotowanie do pierwszej rozgrywki</h3><p>Usuń zapisane gry testowe i wyzeruj statystyki. Baza graczy i ich nazwy zostaną zachowane. Wcześniej utwórz kopię JSON w „Ustawieniach i kopiach” (przycisk u góry).</p><p id="resetHistoryResult" role="status" aria-live="polite"></p></div><button class="btn danger" id="clearTestHistory" type="button">Usuń historię testową</button></div><div aria-live="polite" class="history-detail" id="historyDetail"></div></section></div><div aria-label="Statystyki" class="view-container" id="view-stats" role="tabpanel"><section class="panel" id="statsPanel"><div class="eyebrow">03 / Statystyki</div><h2>Ranking i statystyki graczy</h2><p class="hint">Statystyki ze <b>wszystkich zapisanych</b> rozgrywek. Ranking według łącznego zysku netto. Aktualizuje się automatycznie po zapisaniu gry.</p><div class="stats-overview" id="statsOverview"></div><div class="tablewrap" id="statsTable"></div><div aria-live="polite" id="playerProfile" class="profile-panel hide"></div><div class="stats-tip">Wygrana = dodatni wynik netto; remis = wynik 0 zł. Skuteczność to odsetek gier z dodatnim wynikiem. Gracze są rozpoznawani po imieniu/nazwie (bez rozróżniania wielkości liter). Używaj tej samej nazwy w kolejnych grach, aby wyniki się sumowały.</div></section></div><div aria-label="Ustawienia i kopie bezpieczeństwa" class="view-container" id="view-backup" role="region">
  <div class="backup-area-heading"><div><div class="eyebrow">STREFA ADMINISTRACYJNA</div><h2>Ustawienia i kopie bezpieczeństwa</h2><p class="hint">Oddzielone od rozgrywki, historii i statystyk. Tutaj zarządzasz archiwum danych.</p></div><button type="button" id="closeBackupArea" class="btn">← Powrót do rozgrywki</button></div>
 <section class="panel" id="backupPanel" aria-labelledby="backupTitle" style="max-width:1050px;margin:20px auto">
  <div class="eyebrow">KOPIE I ODTWARZANIE</div>
@@ -734,34 +734,105 @@ el('finish').addEventListener('click',async()=>{
  if(!await commitGame({...data,savedGameId:entry.id},[...history,entry],nextRoster))return;
  render();toast('Gra zapisana w historii. Wykonaj kopię bezpieczeństwa JSON.');
 });
-// Eksport całej historii gier jako CSV; nie zmienia danych lokalnych.
-function historyToCsv(){
- const columns=['ID gry','Data rozgrywki','Gracz','Wpisowe (zł)','Dokupienia (zł)','Nowe wpłaty (zł)','Saldo początkowe (zł)','Czerwone 5 gr (szt.)','Niebieskie 10 gr (szt.)','Zielone 20 gr (szt.)','Czarne 50 gr (szt.)','Pomarańczowe 100 gr (szt.)','Łączna liczba żetonów','Saldo końcowe (zł)','Zysk lub strata (zł)','Pula aktywnej gry (zł)','Różnica puli (zł)','Gra źródłowa','Rezerwa nieobecnych (zł)'];
- const dec=c=>(Number(c||0)/100).toFixed(2).replace('.',',');
- const rows=[columns];
- for(const g of history){
-  const list=Array.isArray(g.players)?g.players:[];
-  const pool=list.reduce((sum,p)=>sum+Number(p.paid||0)+Number(p.carryIn||0),0);
-  const out=list.reduce((sum,p)=>sum+Number(p.payout||0),0);
-  for(const p of list){
-   const chips=Array.isArray(p.chips)?p.chips.slice(0,5):[];
-   while(chips.length<5)chips.push(0);
-   rows.push([g.id,g.date,p.name,dec(p.buyin),dec(p.rebuy),dec(p.paid),dec(p.carryIn),...chips,chips.reduce((sum,x)=>sum+Number(x||0),0),dec(p.payout),dec(p.net),dec(pool),dec(out-pool),g.carriedFrom||'',dec(g.reservedTotal)]);
+// CSV dla polskich ustawień arkusza: UTF-8 z BOM, średniki i przecinek dziesiętny.
+function csvMoney(cents=0){
+ const absolute=Math.abs(cents);
+ return (cents<0?'-':'')+Math.trunc(absolute/100)+','+String(absolute%100).padStart(2,'0');
+}
+function csvText(value){
+ const text=String(value??'');
+ return /^[\t\r\n]|^\s*[=+@＝＋－＠-]/.test(text)?"'"+text:text;
+}
+function csvRow(values,quoteAll=true){
+ return values.map(value=>{
+  const text=String(value);
+  return quoteAll||/[;"\r\n]/.test(text)?'"'+text.replace(/"/g,'""')+'"':text;
+ }).join(';');
+}
+function summarizeGame(game){
+ const totals={paid:0,carry:0,payout:0};
+ for(const player of game.players){
+  totals.paid+=player.paid;
+  totals.carry+=player.carryIn??0;
+  totals.payout+=player.payout;
+ }
+ const pool=totals.paid+totals.carry;
+ return {...totals,pool,difference:totals.payout-pool};
+}
+function historyToCsv(byGame){
+ const columns=byGame
+  ?['ID gry','Data rozgrywki','Liczba graczy','Nowe wpłaty (zł)','Saldo początkowe (zł)','Pula aktywnej gry (zł)','Suma sald końcowych (zł)','Różnica puli (zł)','Gra źródłowa','Rezerwa poza grą (zł)']
+  :['ID gry','Data rozgrywki','Gracz','Wpisowe (zł)','Dokupienia (zł)','Nowe wpłaty (zł)','Saldo początkowe (zł)','Czerwone 5 gr (szt.)','Niebieskie 10 gr (szt.)','Zielone 20 gr (szt.)','Czarne 50 gr (szt.)','Pomarańczowe 100 gr (szt.)','Łączna liczba żetonów','Saldo końcowe (zł)','Zysk lub strata (zł)','Pula aktywnej gry (zł)','Różnica puli (zł)','Gra źródłowa','Rezerwa nieobecnych (zł)'];
+ const rows=[csvRow(columns)];
+ for(const game of history){
+  const start=[csvText(game.id),game.date];
+  const end=[csvText(game.carriedFrom),csvMoney(game.reservedTotal)];
+  const totals=summarizeGame(game);
+  if(byGame){
+   rows.push(csvRow([...start,game.players.length,csvMoney(totals.paid),csvMoney(totals.carry),
+    csvMoney(totals.pool),csvMoney(totals.payout),csvMoney(totals.difference),...end],false));
+   continue;
+  }
+  for(const p of game.players){
+   rows.push(csvRow([...start,csvText(p.name),csvMoney(p.buyin),csvMoney(p.rebuy),csvMoney(p.paid),csvMoney(p.carryIn),
+    ...p.chips,p.chips.reduce((sum,q)=>sum+q,0),csvMoney(p.payout),csvMoney(p.net),csvMoney(totals.pool),csvMoney(totals.difference),...end]));
   }
  }
- // UTF-8 BOM and semicolon separators for Polish spreadsheet programs.
- const csv='\ufeff'+rows.map(row=>row.map(value=>'"'+String(value??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
- return csv;
+ return '\ufeff'+rows.join('\r\n');
 }
-el('exportHistoryCsv').addEventListener('click',()=>{
- if(!history.length){toast('Brak zapisanych rozgrywek do eksportu');return;}
- const blob=new Blob([historyToCsv()],{type:'text/csv;charset=utf-8'});
- const link=document.createElement('a');const url=URL.createObjectURL(blob);
- link.href=url;link.download='Poker_Historia_Rozgrywek.csv';
- document.body.appendChild(link);link.click();link.remove();
- setTimeout(()=>URL.revokeObjectURL(url),30000);
- toast('Pobrano pełną historię rozgrywek CSV');
-});
+
+function downloadFile(blob,filename){
+ const url=URL.createObjectURL(blob);
+ const link=document.createElement('a');
+ link.href=url;
+ link.download=filename;
+ document.body.appendChild(link);
+ try{link.click();}
+ finally{
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+ }
+}
+async function shareOrDownload(blob,filename,title){
+ if(navigator.share&&navigator.canShare&&typeof File==='function'){
+  try{
+   const files=[new File([blob],filename,{type:blob.type.split(";")[0]})];
+   if(navigator.canShare({files})){
+    await navigator.share({files,title});
+    return 'shared';
+   }
+  }catch(error){
+   if(error.name==='AbortError')return 'cancelled';
+  }
+ }
+ downloadFile(blob,filename);
+ return 'download';
+}
+
+const csvButtons=[
+ {id:'exportHistoryCsv',filename:'Poker_Historia_Rozgrywek.csv',title:'Wyniki graczy',byGame:false},
+ {id:'exportGamesCsv',filename:'Poker_Podsumowanie_Gier.csv',title:'Podsumowanie gier',byGame:true}
+];
+for(const {id,filename,title,byGame} of csvButtons){
+ el(id).addEventListener('click',async()=>{
+  const feedback=el('historyExportFeedback');
+  feedback.hidden=false;
+  if(!history.length){feedback.textContent='Brak zapisanych rozgrywek do eksportu.';return;}
+  for(const button of csvButtons)el(button.id).disabled=true;
+  feedback.textContent='';
+  try{
+   const file=new Blob([historyToCsv(byGame)],{type:'text/csv;charset=utf-8'});
+   const outcome=await shareOrDownload(file,filename,title);
+   if(outcome==='shared')feedback.textContent='Udostępniono plik '+filename+'. Sprawdź wybrane miejsce zapisu.';
+   else if(outcome==='cancelled')feedback.textContent='Anulowano udostępnianie.';
+   else feedback.textContent='Rozpoczęto pobieranie pliku '+filename+'.';
+  }catch(error){
+   feedback.textContent='Nie udało się wyeksportować pliku CSV.';
+  }finally{
+   for(const button of csvButtons)el(button.id).disabled=false;
+  }
+ });
+}
 
 // Nawigacja między widokami.
 const VIEWS=['game','history','stats','backup'];
@@ -812,10 +883,9 @@ const BACKUP_FORMAT='poker-licznik-backup';
 const BACKUP_SCHEMA=2;
 const BACKUP_SIZE_LIMIT=30*1024*1024;
 function backupMessage(message,warning=false){const e=el('backupFeedback');e.textContent=message;e.classList.toggle('warn',warning);e.style.display='block';}
-function downloadBackup(blob,filename){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
 function createBackup(){
  // Zachowujemy także wszystkie inne pola aktualnego obiektu data, w tym ustawienia.
- const payload={format:BACKUP_FORMAT,schema:BACKUP_SCHEMA,appVersion:'4.7.4',exportedAt:new Date().toISOString(),data:JSON.parse(JSON.stringify(data)),history:JSON.parse(JSON.stringify(history)),roster:roster.slice()};
+ const payload={format:BACKUP_FORMAT,schema:BACKUP_SCHEMA,appVersion:'4.7.5',exportedAt:new Date().toISOString(),data:JSON.parse(JSON.stringify(data)),history:JSON.parse(JSON.stringify(history)),roster:roster.slice()};
  const json=JSON.stringify(payload,null,2);
  const file=new Blob([json],{type:'application/json;charset=utf-8'});
  if(file.size>BACKUP_SIZE_LIMIT)throw Error('Kopia przekracza obsługiwany rozmiar 30 MB.');
@@ -825,13 +895,10 @@ function createBackup(){
 el('backupExport').addEventListener('click',async()=>{
  try{
   const {file,filename}=createBackup();
-  const shareFile=new File([file],filename,{type:'application/json'});
-  if(navigator.share&&navigator.canShare&&navigator.canShare({files:[shareFile]})){
-   try{await navigator.share({files:[shareFile],title:'Kopia Poker Licznik'});backupMessage('Udostępniono kopię. Sprawdź, czy zapisano ją w Plikach lub iCloud Drive.');return;}
-   catch(e){if(e.name==='AbortError'){backupMessage('Anulowano udostępnianie — kopia nie została zapisana.',true);return;}}
-  }
-  downloadBackup(file,filename);
-  backupMessage('Pobrano plik '+filename+'. Zachowaj go w bezpiecznym miejscu.');
+  const outcome=await shareOrDownload(file,filename,'Kopia Poker Licznik');
+  if(outcome==='shared')backupMessage('Udostępniono kopię. Sprawdź, czy zapisano ją w Plikach lub iCloud Drive.');
+  else if(outcome==='cancelled')backupMessage('Anulowano udostępnianie.',true);
+  else backupMessage('Rozpoczęto pobieranie pliku '+filename+'.');
  }catch(e){backupMessage('Nie udało się utworzyć kopii: '+(e.message||'błąd'),true);}
 });
 function validDate(value){
@@ -1109,7 +1176,7 @@ startApp();
 </script><script>
 /* Niezależny aktualizator PWA: nie modyfikuje kluczy ani zawartości localStorage. */
 (()=>{'use strict';
-const CURRENT_VERSION='4.7.4';
+const CURRENT_VERSION='4.7.5';
 const label=document.getElementById('updateStatus');
 const banner=document.getElementById('updateBanner');
 const heading=document.getElementById('updateHeading');
@@ -1205,6 +1272,31 @@ async function applyUpdate(){
   status('Nie udało się przełączyć wersji. Otwórz aplikację w Safari.');
  }
 }
+function workerVersion(worker){
+ return new Promise(resolve=>{
+  const channel=new MessageChannel();
+  const finish=version=>{clearTimeout(timer);channel.port1.close();resolve(version);};
+  const timer=setTimeout(()=>finish(null),1200);
+  channel.port1.onmessage=event=>finish(event.data?.version);
+  try{worker.postMessage({type:'GET_VERSION'},[channel.port2]);}
+  catch(error){finish(null);}
+ });
+}
+// Nowy dokument może zostać otwarty chwilę przed aktywacją pasującego workera.
+async function activateMatchingWorker(registration){
+ const worker=registration.waiting;
+ if(worker&&await workerVersion(worker)===CURRENT_VERSION&&registration.waiting===worker){
+  try{worker.postMessage({type:'SKIP_WAITING'});}
+  catch(error){console.warn('Aktywacja pamięci offline',error);}
+ }
+}
+async function refreshOfflineWorker(registration){
+ await activateMatchingWorker(registration);
+ const active=navigator.serviceWorker.controller;
+ if(!navigator.onLine||!active||await workerVersion(active)===CURRENT_VERSION)return;
+ if(!registration.installing&&!registration.waiting)await registration.update();
+ await activateMatchingWorker(registration);
+}
 checkButton.addEventListener('click',()=>checkUpdates(true));
 updateButton.addEventListener('click',applyUpdate);
 if('serviceWorker' in navigator && location.protocol==='https:'){
@@ -1214,18 +1306,19 @@ if('serviceWorker' in navigator && location.protocol==='https:'){
  window.addEventListener('load',async()=>{
   try{
    registration=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
-   // Do not infer a new app version just from registration.waiting.
-   // The source of truth is the version.json version comparison.
-   registration.addEventListener('updatefound',()=>{
+   const observeInstall=()=>{
     const worker=registration.installing;
     if(!worker)return;
     worker.addEventListener('statechange',()=>{
-     if(worker.state==='installed' && navigator.serviceWorker.controller){
-      // Nie wyświetlaj fałszywej aktualizacji, jeśli indeks jest już aktualny.
+     if(worker.state==='installed'){
+      activateMatchingWorker(registration);
       checkUpdates(false);
      }
     });
-   });
+   };
+   registration.addEventListener('updatefound',observeInstall);
+   observeInstall();
+   refreshOfflineWorker(registration).catch(error=>console.warn('Aktualizacja pamięci offline',error));
   }catch(e){console.warn('Rejestracja offline',e);}
   checkUpdates(false);
  });

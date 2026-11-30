@@ -1,7 +1,7 @@
 {
   "name": "Poker – Licznik żetonów",
   "short_name": "Poker Licznik",
-  "description": "Licz żetony i eksportuj rozliczenie do Apple Numbers.",
+  "description": "Licz żetony, zapisuj rozgrywki i eksportuj historię do CSV.",
   "lang": "pl",
   "start_url": "./index.html",
   "scope": "./",
