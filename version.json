@@ -1,7 +1,7 @@
 {
-  "version": "4.7.11",
+  "version": "4.7.12",
   "changes": [
-    "Wypłaty i ich historia są w panelu „Ustawienia i kopie → Konfiguracja gry”.",
-    "Uczestników rundy z przeniesionymi saldami wybiera się przy uruchamianiu gry z zachowaną pulą."
+    "Gracz, którego środki już zasilają rundę, widzi przeniesione saldo w miejscu pola wpisowego.",
+    "Dokupienia są dostępne również dla graczy z przeniesionym saldem."
   ]
 }

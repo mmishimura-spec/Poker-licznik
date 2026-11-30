@@ -1,5 +1,5 @@
 /* Poker Licznik — pamięć offline. */
-const VERSION='4.7.11';
+const VERSION='4.7.12';
 const SCOPE=new URL(self.registration.scope);
 const APP=new URL('index.html',SCOPE);
 const VERSION_FILE=new URL('version.json',SCOPE);
